@@ -366,12 +366,19 @@ module Rodauth
     end
 
     def webauthn_credential_challenge_hmac(challenge)
-      session[webauthn_challenge_timestamp_session_key] = Time.now.to_i
+      session[webauthn_challenge_timestamp_session_key] = convert_timestamp(DB.get(Sequel::CURRENT_TIMESTAMP)).to_i
       session[webauthn_hmac_session_key] = compute_hmac(challenge)
     end
 
     def valid_webauthn_credential_auth?(webauthn_credential)
       ds = webauthn_keys_ds.where(webauthn_keys_webauthn_id_column => webauthn_credential.id)
+
+      if challenge_create_time = session[webauthn_challenge_timestamp_session_key]
+        # Challenge timestamp is not required for internal requests, and other
+        # requests are rejected by the failling webauthn_credential_challenge_hmac_match?
+        ds = ds.where(Sequel[webauthn_keys_last_use_column] <= Time.at(challenge_create_time) + 1)
+      end
+
       # simplecov:disable
       last_use_column = if db.database_type == :sqlite
         Sequel.cast(webauthn_keys_last_use_column, String).as(:__rodauth_last_use__)

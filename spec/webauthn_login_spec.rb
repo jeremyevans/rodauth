@@ -772,5 +772,67 @@ describe 'Rodauth webauthn_login feature' do
       webauthn_auth_challenge_hmac: auth_params[:webauthn_auth_challenge_hmac]
     ).must_equal DB[:accounts].get(:id)
   end
+
+  it "should not allow replaying a webauthn login request using the original session cookie" do
+    rodauth do
+      enable :logout, :webauthn_login
+      hmac_secret '123'
+      auth_class_eval do
+        # Simulate the authenticator taking 5 seconds to respond
+        def webauthn_credential_challenge_hmac(challenge)
+          hmac = super
+          session[webauthn_challenge_timestamp_session_key] -= 5
+          hmac
+        end
+      end
+    end
+    first_request = nil
+    roda do |r|
+      first_request ||= r
+      r.rodauth
+      r.root{view :content=>(rodauth.logged_in? ? "Logged In via #{rodauth.authenticated_by.join(' and ')}" : "Not Logged In")}
+    end
+
+    visit '/'
+    webauthn_client = WebAuthn::FakeClient.new(first_request.base_url)
+    visit '/login'
+    fill_in 'Login', :with=>'foo@example.com'
+    click_button 'Login'
+    fill_in 'Password', :with=>'0123456789'
+    click_button 'Login'
+    visit '/webauthn-setup'
+    challenge = JSON.parse(page.find('#webauthn-setup-form')['data-credential-options'])['challenge']
+    fill_in 'Password', :with=>'0123456789'
+    fill_in 'webauthn_setup', :with=>webauthn_client.create(challenge: challenge).to_json
+    click_button 'Setup WebAuthn Authentication'
+    page.find('#notice_flash').text.must_equal 'WebAuthn authentication is now setup'
+    DB[:account_webauthn_keys].update(:sign_count=>0)
+
+    2.times do
+      logout
+      # Credential last used well before the challenge is created
+      DB[:account_webauthn_keys].update(:last_use=>Sequel.date_sub(Sequel::CURRENT_TIMESTAMP, :seconds=>60))
+      visit '/login'
+      fill_in 'Login', :with=>'foo@example.com'
+      click_button 'Login'
+      form = page.find('#webauthn-auth-form')
+      challenge = JSON.parse(form['data-credential-options'])['challenge']
+      params = {}
+      form.all('input', visible: false).select{|i| i['name']}.each{|i| params[i['name']] = i['value'].to_s}
+      params['webauthn_auth'] = webauthn_client.get(challenge: challenge, sign_count: 0).to_json
+      cookie = get_cookie('rack.session')
+      action = form['action']
+
+      page.driver.post(action, params)
+      visit '/'
+      page.html.must_include 'Logged In via webauthn'
+      logout
+
+      set_cookie('rack.session', cookie)
+      page.driver.post(action, params)
+      visit '/'
+      page.html.must_include 'Not Logged In'
+    end
+  end
 end
 end
