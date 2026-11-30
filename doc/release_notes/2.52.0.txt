@@ -1,0 +1,23 @@
+= Security Hardening
+
+* OTP lockout checks are now serialized along with the rest of the OTP
+  authentication process, preventing an application from considering
+  more authentication requests than would be allowed by the lockout
+  setting.
+
+* WebAuthn authentication is now disallowed if the challenge for the
+  authentication was created before the last use of the authenticator.
+  For authenticators that use sign_count 0, this prevents reuse of an
+  authentication challenge within the deadline (10 minutes by
+  default). Note that if you have a situation that would allow replay
+  of an authentication request without this change, you likely have
+  bigger problems.
+
+= Other Improvements
+
+* The max_param_bytesize default has been increased from 1024 to 1536.
+  It turns out that webauthn setup parameters can be over 1024 bytes.
+  Previously, this didn't cause a problem, but due to the WebAuthn
+  challenge HMAC and timestamp added in Rodauth 2.51.0, this can
+  cause a problem when using the JSON API. Increasing the limit works
+  around that problem.

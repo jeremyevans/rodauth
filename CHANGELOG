@@ -1,4 +1,4 @@
-=== master
+=== 2.52.0 (2026-11-30)
 
 * Serialize lockout check during OTP authentication (7a6163, jeremyevans)
 
