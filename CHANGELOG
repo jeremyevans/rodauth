@@ -1,5 +1,7 @@
 === master
 
+* Serialize lockout check during OTP authentication (7a6163, jeremyevans)
+
 * Disallow webauthn authentication if challenge was created before last use (7a6163, jeremyevans)
 
 * Increase max_param_bytesize default to 1536 (jeremyevans) (#528)

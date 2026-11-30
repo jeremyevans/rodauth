@@ -114,21 +114,17 @@ module Rodauth
       require_two_factor_not_authenticated('totp')
       require_otp_setup
 
-      if otp_locked_out?
-        set_response_error_reason_status(:otp_locked_out, lockout_error_status)
-        set_redirect_error_flash otp_lockout_error_flash
-        redirect otp_lockout_redirect
-      end
-
       before_otp_auth_route
 
       r.get do
+        check_otp_lockout
         otp_auth_view
       end
 
       r.post do
         transaction do
           otp_key_ds.for_update.first
+          check_otp_lockout
 
           if otp_valid_code?(param(otp_auth_param)) && otp_update_last_use
             before_otp_authentication
@@ -470,6 +466,14 @@ module Rodauth
 
     def use_date_arithmetic?
       true
+    end
+
+    def check_otp_lockout
+      if otp_locked_out?
+        set_response_error_reason_status(:otp_locked_out, lockout_error_status)
+        set_redirect_error_flash otp_lockout_error_flash
+        redirect otp_lockout_redirect
+      end
     end
   end
 end

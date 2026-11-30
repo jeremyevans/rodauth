@@ -2853,4 +2853,33 @@ describe 'Rodauth two factor feature' do
       page.html.must_include '2FA authenticated: false'
     end
   end
+
+  it "should not evaluate an otp guess if the lockout limit was reached while waiting for the row lock" do
+    rodauth do
+      enable :login, :logout, :otp
+      # Simulates concurrent failed requests committing after this request passed the route-entry lockout check
+      before_otp_auth_route{DB[:account_otp_keys].update(:num_failures=>5) if request.post?}
+    end
+    roda do |r|
+      r.rodauth
+      r.root{view :content=>"Authenticated by: #{rodauth.authenticated_by.inspect}"}
+    end
+
+    login
+    visit '/otp-setup'
+    totp = ROTP::TOTP.new(page.html.match(/Secret: ([a-z2-7]{16,32})/)[1])
+    fill_in 'Password', :with=>'0123456789'
+    fill_in 'Authentication Code', :with=>totp.now
+    click_button 'Setup TOTP Authentication'
+    page.find('#notice_flash').text.must_equal 'TOTP authentication is now setup'
+    logout
+    login
+    DB[:account_otp_keys].update(:last_use=>Sequel.date_sub(Sequel::CURRENT_TIMESTAMP, :seconds=>600))
+
+    visit '/otp-auth'
+    fill_in 'Authentication Code', :with=>totp.now
+    click_button 'Authenticate Using TOTP'
+    page.html.wont_include '"totp"'
+    page.find('#error_flash').text.must_equal 'TOTP authentication code use locked out due to numerous failures'
+  end
 end
