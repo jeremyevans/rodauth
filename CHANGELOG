@@ -1,3 +1,7 @@
+=== master
+
+* Use the configured db instead of the DB constant when creating webauthn challenges (motoroller95)
+
 === 2.52.0 (2026-11-30)
 
 * Serialize lockout check during OTP authentication (7a6163, jeremyevans)

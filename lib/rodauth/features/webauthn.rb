@@ -366,7 +366,7 @@ module Rodauth
     end
 
     def webauthn_credential_challenge_hmac(challenge)
-      session[webauthn_challenge_timestamp_session_key] = convert_timestamp(DB.get(Sequel::CURRENT_TIMESTAMP)).to_i
+      session[webauthn_challenge_timestamp_session_key] = convert_timestamp(db.get(Sequel::CURRENT_TIMESTAMP)).to_i
       session[webauthn_hmac_session_key] = compute_hmac(challenge)
     end
 
