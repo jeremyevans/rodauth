@@ -61,6 +61,9 @@ require 'bcrypt'
 require 'mail'
 require 'tilt/string'
 require 'roda/plugins/render'
+require 'rodauth'
+
+Rodauth::DB = nil
 
 unless db_url = ENV['RODAUTH_SPEC_DB']
   db_url = if RUBY_ENGINE == 'jruby'

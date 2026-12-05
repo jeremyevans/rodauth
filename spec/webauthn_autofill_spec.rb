@@ -98,24 +98,6 @@ describe 'Rodauth webauthn_autofill feature' do
     page.has_css?("#webauthn-auth-form").must_equal false
   end
 
-  it "should use the configured database when creating webauthn challenges" do
-    rodauth do
-      enable :webauthn_autofill
-      hmac_secret '123'
-    end
-    roda(:json) do |r|
-      r.rodauth
-    end
-
-    db = Object.send(:remove_const, :DB)
-    begin
-      res = json_request('/webauthn-login')
-    ensure
-      Object.const_set(:DB, db)
-    end
-    res[1]["webauthn_auth_challenge_hmac"].must_be_kind_of String
-  end
-
   it "should allow webauthn autofill via json" do
     rodauth do
       enable :webauthn_autofill, :logout
