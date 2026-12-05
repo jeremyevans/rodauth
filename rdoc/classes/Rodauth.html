@@ -960,7 +960,7 @@ Rodauth
 <tr class='top-aligned-row context-row'>
 <td class='context-item-name'>TINY</td>
 <td>=</td>
-<td class='context-item-value'>0</td>
+<td class='context-item-value'>1</td>
 <td>&nbsp;</td>
 <td class='context-item-desc'>
 <p>The patch version of <a href="Rodauth.html"><code>Rodauth</code></a>, updated only for bug fixes from the last feature release.</p>
@@ -14904,7 +14904,7 @@ Rodauth
 </a>
 <pre id='method-i-webauthn_credential_challenge_hmac-source'>    <span class="ruby-comment"># File lib/rodauth/features/webauthn.rb</span>
 <span class="line-num">368</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">webauthn_credential_challenge_hmac</span>(<span class="ruby-identifier">challenge</span>)
-<span class="line-num">369</span>   <span class="ruby-identifier">session</span>[<span class="ruby-identifier">webauthn_challenge_timestamp_session_key</span>] = <span class="ruby-identifier">convert_timestamp</span>(<span class="ruby-constant">DB</span>.<span class="ruby-identifier">get</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>)).<span class="ruby-identifier">to_i</span>
+<span class="line-num">369</span>   <span class="ruby-identifier">session</span>[<span class="ruby-identifier">webauthn_challenge_timestamp_session_key</span>] = <span class="ruby-identifier">convert_timestamp</span>(<span class="ruby-identifier">db</span>.<span class="ruby-identifier">get</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>)).<span class="ruby-identifier">to_i</span>
 <span class="line-num">370</span>   <span class="ruby-identifier">session</span>[<span class="ruby-identifier">webauthn_hmac_session_key</span>] = <span class="ruby-identifier">compute_hmac</span>(<span class="ruby-identifier">challenge</span>)
 <span class="line-num">371</span> <span class="ruby-keyword">end</span></pre>
 </div>

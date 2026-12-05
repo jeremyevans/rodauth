@@ -1,6 +1,6 @@
-Mon, 30 Nov 2026 13:57:21 -0800
+Fri, 04 Dec 2026 17:42:33 -0800
 README.rdoc	Sun, 23 Aug 2026 22:04:21 -0700
-CHANGELOG	Mon, 30 Nov 2026 13:43:06 -0800
+CHANGELOG	Fri, 04 Dec 2026 17:30:54 -0800
 doc/CHANGELOG.old	Sun, 23 Feb 2025 18:23:27 -0800
 MIT-LICENSE	Sat, 14 Mar 2026 13:10:51 -0700
 lib/roda/plugins/rodauth.rb	Fri, 06 Mar 2020 12:08:04 -0800
@@ -54,13 +54,13 @@ lib/rodauth/features/update_password_hash.rb	Sun, 18 Oct 2026 22:36:08 -0700
 lib/rodauth/features/verify_account.rb	Tue, 13 Oct 2026 08:29:47 -0700
 lib/rodauth/features/verify_account_grace_period.rb	Mon, 27 Feb 2023 10:45:40 -0800
 lib/rodauth/features/verify_login_change.rb	Sun, 23 Aug 2026 22:04:21 -0700
-lib/rodauth/features/webauthn.rb	Mon, 30 Nov 2026 13:29:26 -0800
+lib/rodauth/features/webauthn.rb	Fri, 04 Dec 2026 17:26:30 -0800
 lib/rodauth/features/webauthn_autofill.rb	Fri, 09 May 2025 12:33:22 -0700
 lib/rodauth/features/webauthn_login.rb	Wed, 19 Aug 2026 22:10:06 -0700
 lib/rodauth/features/webauthn_modify_email.rb	Fri, 05 Jul 2024 16:44:58 -0700
 lib/rodauth/features/webauthn_verify_account.rb	Mon, 16 Nov 2026 15:02:04 -0800
 lib/rodauth/migrations.rb	Thu, 04 Feb 2021 12:27:02 -0800
-lib/rodauth/version.rb	Mon, 30 Nov 2026 13:43:06 -0800
+lib/rodauth/version.rb	Fri, 04 Dec 2026 17:30:54 -0800
 lib/rodauth.rb	Sat, 26 Sep 2026 15:15:19 -0700
 doc/account_expiration.rdoc	Thu, 26 Mar 2020 13:10:17 -0700
 doc/active_sessions.rdoc	Thu, 14 Mar 2024 14:10:44 -0700
