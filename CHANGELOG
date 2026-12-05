@@ -1,4 +1,4 @@
-=== master
+=== 2.52.1 (2026-12-05)
 
 * Use the configured db instead of the DB constant when creating webauthn challenges (motoroller95) (#531)
 
