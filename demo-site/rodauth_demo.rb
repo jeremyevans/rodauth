@@ -36,7 +36,6 @@ class App < Roda
   MUTEX = Mutex.new
 
   plugin :render, :escape=>true
-  plugin :request_aref, :raise
   plugin :hooks
   plugin :flash
   plugin :common_logger
