@@ -1,3 +1,7 @@
+=== master
+
+* Call check_csrf! with keyword arguments to avoid warning on Roda 3.112.0 (jeremyevans)
+
 === 2.52.1 (2026-12-05)
 
 * Use the configured db instead of the DB constant when creating webauthn challenges (motoroller95) (#531)

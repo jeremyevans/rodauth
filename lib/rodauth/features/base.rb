@@ -433,8 +433,18 @@ module Rodauth
       set_account(_account_from_id(id, status_id), :id)
     end
 
-    def check_csrf
-      scope.check_csrf!(check_csrf_opts, &check_csrf_block)
+    if RUBY_VERSION >= "2"
+      class_eval(<<-RUBY, __FILE__, __LINE__ + 1)
+        def check_csrf
+          scope.check_csrf!(**check_csrf_opts, &check_csrf_block)
+        end
+      RUBY
+      # simplecov:disable
+    else
+      def check_csrf
+        scope.check_csrf!(check_csrf_opts, &check_csrf_block)
+      end
+      # simplecov:enable
     end
 
     def csrf_tag(path=request.path)
