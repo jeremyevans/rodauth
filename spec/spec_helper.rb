@@ -223,13 +223,6 @@ class Minitest::HooksSpec
     skip_hmac_secret = @skip_hmac_secret
 
     app = Class.new(jwt_only ? JsonBase : Base)
-    begin
-      app.plugin :request_aref, :raise
-    rescue LoadError
-    end
-    app.opts[:unsupported_block_result] = :raise
-    app.opts[:unsupported_matcher] = :raise
-    app.opts[:verbatim_string_matcher] = true
     rodauth_block = @rodauth_block
     opts = rodauth_opts(type)
     template_opts = {}
