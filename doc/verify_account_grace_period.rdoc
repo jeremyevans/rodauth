@@ -6,6 +6,17 @@ verified.  Depends on the verify account feature.  This switches
 the +verify_account_set_password?+ to false so that user can login
 with a password during the grace period.
 
+Note that this is not a secure approach, as it does not verify
+the user before granting access to the account. This makes it
+vulnerable to a version of account hijacking, where an attacker
+registers the account before the actual user. This lets the attacker
+choose the account password, and take any other actions allowed to
+unverified accounts during the grace period.  Once the actual user
+verifies the account, the attacker continues to have access to the
+account, since they know the password.  Only use this feature if
+you are sure the benefits of allowing early access to valid users
+exceed the substantial security costs for your application.
+
 == Auth Value Methods
 
 unverified_account_session_key :: The session key set if the logged in account has not been unverified.

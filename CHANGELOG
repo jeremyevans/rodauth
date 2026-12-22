@@ -1,5 +1,7 @@
 === master
 
+* Document that the verify_account_grace_period feature is not a secure approach (jeremyevans)
+
 * Call check_csrf! with keyword arguments to avoid warning on Roda 3.112.0 (jeremyevans)
 
 === 2.52.1 (2026-12-05)
