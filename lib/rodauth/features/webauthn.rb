@@ -322,7 +322,7 @@ module Rodauth
         (hmac = param_or_nil(webauthn_setup_challenge_hmac_param)) &&
         webauthn_credential_challenge_hmac_match?(hmac) &&
         (timing_safe_eql?(compute_hmac(challenge), hmac) || (hmac_secret_rotation? && timing_safe_eql?(compute_old_hmac(challenge), hmac))) &&
-        webauthn_credential.verify(challenge)
+        webauthn_credential.verify(challenge, user_verification: webauthn_user_verification_required?)
     end
 
     def webauthn_credential_options_for_get
@@ -393,7 +393,7 @@ module Rodauth
         (hmac = param_or_nil(webauthn_auth_challenge_hmac_param)) &&
         webauthn_credential_challenge_hmac_match?(hmac) &&
         (timing_safe_eql?(compute_hmac(challenge), hmac) || (hmac_secret_rotation? && timing_safe_eql?(compute_old_hmac(challenge), hmac))) &&
-        webauthn_credential.verify(challenge, public_key: pub_key, sign_count: sign_count) &&
+        webauthn_credential.verify(challenge, public_key: pub_key, sign_count: sign_count, user_verification: webauthn_user_verification_required?) &&
         ds.
           where(
             webauthn_keys_sign_count_column => sign_count,
@@ -497,6 +497,10 @@ module Rodauth
         end
       end
     # simplecov:enable
+    end
+
+    def webauthn_user_verification_required?
+      webauthn_user_verification.to_s == 'required'
     end
 
     def webauthn_modification_authenticated?

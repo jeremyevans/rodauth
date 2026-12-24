@@ -270,6 +270,64 @@ describe 'Rodauth webauthn_login feature' do
     page.text.must_include 'Authenticated by: ["webauthn"]'
   end
 
+  it "should require user verification if webauthn_user_verification is required" do
+    rodauth do
+      enable :webauthn_login, :logout
+      hmac_secret '123'
+      webauthn_user_verification 'required'
+    end
+    first_request = nil
+    roda do |r|
+      first_request ||= r
+      r.rodauth
+      r.root{view :content=>rodauth.logged_in? ? "Logged In via #{rodauth.authenticated_by.join(' and ')}" : "Not Logged In"}
+    end
+
+    visit '/login'
+    fill_in 'Login', :with=>'foo@example.com'
+    click_button 'Login'
+    fill_in 'Password', :with=>'0123456789'
+    click_button 'Login'
+
+    origin = first_request.base_url
+    webauthn_client = nil
+    setup = lambda do |user_verified|
+      webauthn_client = WebAuthn::FakeClient.new(origin)
+      visit '/webauthn-setup'
+      challenge = JSON.parse(page.find('#webauthn-setup-form')['data-credential-options'])['challenge']
+      fill_in 'Password', :with=>'0123456789'
+      fill_in 'webauthn_setup', :with=>webauthn_client.create(challenge: challenge, user_verified: user_verified).to_json
+      click_button 'Setup WebAuthn Authentication'
+    end
+
+    setup.call(false)
+    page.find('#error_flash').text.must_equal 'Error setting up WebAuthn authentication'
+    DB[:account_webauthn_keys].must_be :empty?
+
+    setup.call(true)
+    page.find('#notice_flash').text.must_equal 'WebAuthn authentication is now setup'
+
+    logout
+
+    login = lambda do |user_verified|
+      visit '/login'
+      fill_in 'Login', :with=>'foo@example.com'
+      click_button 'Login'
+      challenge = JSON.parse(page.find('#webauthn-auth-form')['data-credential-options'])['challenge']
+      fill_in 'webauthn_auth', :with=>webauthn_client.get(challenge: challenge, user_verified: user_verified).to_json
+      click_button 'Authenticate Using WebAuthn'
+    end
+
+    login.call(false)
+    page.find('#error_flash').text.must_equal 'There was an error authenticating via WebAuthn'
+    visit '/'
+    page.html.must_include 'Not Logged In'
+
+    login.call(true)
+    page.find('#notice_flash').text.must_equal 'You have been logged in'
+    page.html.must_include 'Logged In via webauthn'
+  end
+
   it "should not allow login using already logged in account" do
     rodauth do
       enable :logout, :create_account, :webauthn_login
