@@ -220,7 +220,7 @@ module Rodauth
     end
 
     def get_unlock_account_key
-      account_lockouts_ds.get(account_lockouts_key_column)
+      _get_unlock_account_key(account_id)
     end
 
     def account_from_unlock_key(key)
@@ -304,16 +304,26 @@ module Rodauth
       super || db.database_type == :mysql
     end
 
-    def account_login_failures_ds
-      db[account_login_failures_table].where(account_login_failures_id_column=>account_id)
+    def account_login_failures_ds(id=account_id)
+      db[account_login_failures_table].where(account_login_failures_id_column=>id)
     end
 
     def account_lockouts_ds(id=account_id)
       db[account_lockouts_table].where(account_lockouts_id_column=>id)
     end
 
+    def _get_unlock_account_key(id=account_id)
+      ds = account_lockouts_ds(id)
+      if ds.where(Sequel::CURRENT_TIMESTAMP > account_lockouts_deadline_column).delete > 0
+        account_login_failures_ds(id).delete
+        nil
+      else
+        apply_key_for_update(ds).get(account_lockouts_key_column)
+      end
+    end
+
     def _account_from_unlock_key(token)
-      account_from_key(token){|id| apply_key_for_update(account_lockouts_ds(id)).get(account_lockouts_key_column)}
+      account_from_key(token, account_open_status_value){|id| _get_unlock_account_key(id)}
     end
   end
 end

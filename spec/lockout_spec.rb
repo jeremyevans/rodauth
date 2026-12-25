@@ -420,4 +420,62 @@ describe 'Rodauth lockout feature' do
     login
     page.body.must_include 'Logged In'
   end
+
+  it "should reject expired unlock account keys and remove expired lockout rows" do
+    rodauth do
+      enable :lockout
+      max_invalid_logins 2
+    end
+    roda do |r|
+      r.rodauth
+      r.root{view :content=>(rodauth.logged_in? ? "Logged In" : "Not Logged")}
+    end
+
+    visit '/login'
+    fill_in 'Login', :with=>'foo@example.com'
+    3.times do
+      fill_in 'Password', :with=>'012345678910'
+      click_button 'Login'
+    end
+    click_button 'Request Account Unlock'
+    link = email_link(/(\/unlock-account\?key=.+)$/)
+
+    DB[:account_lockouts].update(:deadline=>Date.today - 3)
+
+    visit link
+    page.find('#error_flash').text.must_equal 'There was an error unlocking your account: invalid or expired unlock account key'
+    page.current_path.must_equal '/login'
+    visit '/'
+    page.body.must_include('Not Logged')
+    DB[:account_lockouts].count.must_equal 0
+    DB[:account_login_failures].count.must_equal 0
+  end
+
+  it "should reject unlock account keys for closed accounts" do
+    rodauth do
+      enable :lockout, :close_account
+      max_invalid_logins 2
+    end
+    roda do |r|
+      r.rodauth
+      r.root{view :content=>(rodauth.logged_in? ? "Logged In" : "Not Logged")}
+    end
+
+    visit '/login'
+    fill_in 'Login', :with=>'foo@example.com'
+    3.times do
+      fill_in 'Password', :with=>'012345678910'
+      click_button 'Login'
+    end
+    click_button 'Request Account Unlock'
+    link = email_link(/(\/unlock-account\?key=.+)$/)
+
+    DB[:accounts].update(:status_id=>3)
+
+    visit link
+    page.find('#error_flash').text.must_equal 'There was an error unlocking your account: invalid or expired unlock account key'
+    page.current_path.must_equal '/login'
+    visit '/'
+    page.body.must_include('Not Logged')
+  end
 end
