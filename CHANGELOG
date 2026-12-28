@@ -1,4 +1,4 @@
-=== master
+=== 2.53.0 (2026-12-28)
 
 * [SECURITY] Disallow use of unlock account links for unverified or closed accounts (inanna-malick) (ghsa-wxrh-wg7r-3cf6)
 

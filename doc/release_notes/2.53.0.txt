@@ -1,0 +1,45 @@
+= Security Fixes
+
+* The lockout feature now rejects expired unlock account keys.
+  Previously, expired unlock account links could be used as login
+  links for an account (by default) until the link was used or the
+  account had a normal successful login. So exploiting this was
+  only possible if the user had not used the unlock account link
+  and had never logged into the account after it was sent.
+
+* The webauthn feature now supports a
+  webauthn_user_verification_required? configuration method, for
+  specifying whether the server should check for user verification
+  of the WebAuthn authenticator. The webauthn_user_verification
+  setting that already existed has always been documented as only
+  being instructions to the browser. The new configuration method
+  defaults to true if webauthn_user_verification is set to 'required',
+  as that seems like the most reasonable default. With the previous
+  behavior, if webauthn_user_verification was set to 'required', and
+  an attacker had access to a victim's WebAuthn authenticator that was
+  capable of authenticating both with and without user verification,
+  an attacker could submit a valid WebAuthn authentication request
+  without user verification.
+
+* The lockout feature now disallows use of unlock account keys for
+  unverified or closed accounts. Note that closing an account
+  removes the unlock account keys related to it by default, and
+  unverified accounts cannot attempt to login and therefore should
+  not have unlock account keys. The additional check added in
+  this version is only for hardening purposes.
+
+* The verify_account_grace_period documentation has been updated to
+  make it clear that allowing access to an account without verifying
+  the user has access to the account's email address is not a secure
+  approach, and that doing so allows for an attacker to register an
+  account before the actual user. Depending on the application, an
+  attacker can potentially keep access to the account even after the
+  actual user starts using it.
+
+= Other Improvements
+
+* Rodauth now calls the Roda check_csrf! method with keyword
+  arguments, avoiding a deprecation warning in Roda 3.112.0+.
+
+* The webauthn related features no longer attempt to access the DB
+  constant to get the database (this fix was included in 2.52.1).
