@@ -33,6 +33,22 @@ CHANGELOG
 <div id='content'>
 <div id='text'>
 <div id='description'>
+<h3 id="label-2.53.0+-282026-12-28-29"><a href="#label-2.53.0+-282026-12-28-29"><a href="doc/release_notes/2_53_0_txt.html">2.53.0</a> (2026-12-28)</a></h3>
+<ul><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Disallow use of unlock account links for unverified or closed accounts (inanna-malick) (ghsa-wxrh-wg7r-3cf6)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Disallow use of expired unlock account links (inanna-malick) (ghsa-wxrh-wg7r-3cf6)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Add webauthn_user_verification_required? configuration method for requiring user verification for WebAuthn (ZackaryLoevseth) (ghsa-m6r6-g46w-87q5)</p>
+</td></tr></tbody></table>
+</li><li>
+<p>Document that the <a href="doc/verify_account_grace_period_rdoc.html">verify_account_grace_period</a> feature is not a secure approach (jeremyevans)</p>
+</li><li>
+<p>Call check_csrf! with keyword arguments to avoid warning on Roda 3.112.0 (jeremyevans)</p>
+</li></ul>
+
 <h3 id="label-2.52.1+-282026-12-05-29"><a href="#label-2.52.1+-282026-12-05-29">2.52.1 (2026-12-05)</a></h3>
 <ul><li>
 <p>Use the configured db instead of the DB constant when creating webauthn challenges (motoroller95) (#531)</p>
