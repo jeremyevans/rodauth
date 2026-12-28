@@ -81,7 +81,8 @@ webauthn_setup_route :: The route to the webauthn setup action.
 webauthn_user_ids_account_id_column :: The column in the +webauthn_user_ids_table+ containing the account id.
 webauthn_user_ids_table :: The table name containing the WebAuthn user IDs.
 webauthn_user_ids_webauthn_id_column :: The column in the +webauthn_user_ids_table+ containing the accounts WebAuthn user ID.
-webauthn_user_verification :: The value of the WebAuthn userVerification option when registering a new WebAuthn authenticator or authenticating via WebAuthn. If set to 'required', registration and authentication fail unless the authenticator verified the user.
+webauthn_user_verification :: The value of the WebAuthn userVerification option when registering a new WebAuthn authenticator or authenticating via WebAuthn.
+webauthn_user_verification_required? :: Whether to require user verification when verifying the webauthn authentication request. This defaults to true if +webauthn_user_verification+ is 'required', and false otherwise.
 
 == Auth Methods
 

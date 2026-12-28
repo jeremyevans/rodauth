@@ -1,5 +1,7 @@
 === master
 
+* [SECURITY] Add webauthn_user_verification_required? configuration method for requiring user verification for WebAuthn (ZackaryLoevseth) (ghsa-m6r6-g46w-87q5)
+
 * Document that the verify_account_grace_period feature is not a secure approach (jeremyevans)
 
 * Call check_csrf! with keyword arguments to avoid warning on Roda 3.112.0 (jeremyevans)

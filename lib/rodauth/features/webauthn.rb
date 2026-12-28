@@ -92,6 +92,7 @@ module Rodauth
       :webauthn_origin,
       :webauthn_rp_id,
       :webauthn_rp_name,
+      :webauthn_user_verification_required?,
     )
 
     auth_methods(
