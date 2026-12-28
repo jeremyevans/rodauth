@@ -1,5 +1,9 @@
 === master
 
+* [SECURITY] Disallow use of unlock account links for unverified or closed accounts (inanna-malick) (ghsa-wxrh-wg7r-3cf6)
+
+* [SECURITY] Disallow use of expired unlock account links (inanna-malick) (ghsa-wxrh-wg7r-3cf6)
+
 * [SECURITY] Add webauthn_user_verification_required? configuration method for requiring user verification for WebAuthn (ZackaryLoevseth) (ghsa-m6r6-g46w-87q5)
 
 * Document that the verify_account_grace_period feature is not a secure approach (jeremyevans)
