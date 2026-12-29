@@ -741,6 +741,36 @@ describe 'Rodauth login feature' do
     end.must_raise Rodauth::InternalRequestError
   end
 
+  {
+    'redirects'=>proc{redirect login_redirect},
+    'halts'=>proc{request.halt}
+  }.each do |name, block|
+    it "should check password for account options in internal requests if already_logged_in #{name}" do
+      @allow_already_logged_in = true
+      rodauth do
+        enable :login, :lockout, :internal_request
+        already_logged_in(&block)
+      end
+      roda do |r|
+      end
+
+      account_id = DB[:accounts].get(:id)
+      [{:account_id=>account_id}, {:account_login=>'foo@example.com'}].each do |opts|
+        app.rodauth.valid_login_and_password?(opts.merge(:password=>'0123456789')).must_equal true
+        app.rodauth.valid_login_and_password?(opts.merge(:password=>'012345678')).must_equal false
+
+        app.rodauth.login(opts.merge(:password=>'0123456789')).must_equal account_id
+        proc do
+          app.rodauth.login(opts.merge(:password=>'012345678'))
+        end.must_raise Rodauth::InternalRequestError
+      end
+
+      app.rodauth.lock_account(:account_id=>account_id)
+      app.rodauth.unlock_account(:account_id=>account_id)
+      DB[:account_lockouts].count.must_equal 0
+    end
+  end
+
   it "should call the after_no_matching_login hook" do
     rodauth do
       enable :login

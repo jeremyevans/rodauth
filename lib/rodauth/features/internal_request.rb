@@ -128,6 +128,12 @@ module Rodauth
       false
     end
 
+    # The account options select the account to act on, so do not halt or
+    # redirect because of them.
+    def check_already_logged_in
+      nil
+    end
+
     private
 
     def allow_param_fallback_for_session_param?
