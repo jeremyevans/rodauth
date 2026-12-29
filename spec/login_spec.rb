@@ -679,6 +679,33 @@ describe 'Rodauth login feature' do
     end
   end
 
+  {
+    'email_auth'=>proc{enable :email_auth},
+    'use_multi_phase_login? true'=>proc{use_multi_phase_login? true}
+  }.each do |name, config|
+    it "should not consider a missing password valid in internal requests when using #{name}" do
+      rodauth do
+        enable :login, :internal_request
+        instance_exec(&config)
+      end
+      roda do |r|
+      end
+
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>'0123456789').must_equal true
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>'012345678').must_equal false
+
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com').must_equal false
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>nil).must_equal false
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>'').must_equal false
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>"a\0").must_equal false
+      app.rodauth.valid_login_and_password?(:login=>'foo@example.com', :password=>'a'*1537).must_equal false
+
+      proc do
+        app.rodauth.login(:login=>'foo@example.com')
+      end.must_raise Rodauth::InternalRequestError
+    end
+  end
+
   it "should allow checking login and password using internal requests" do
     rodauth do
       enable :login, :internal_request

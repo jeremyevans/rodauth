@@ -75,6 +75,12 @@ module Rodauth
     alias close_account_requires_password? modifications_require_password?
     alias two_factor_modifications_require_password? modifications_require_password?
 
+    # Internal requests submit the login and password together, so a missing
+    # password must be handled as an invalid password, not as the first phase.
+    def use_multi_phase_login?
+      false
+    end
+
     def webauthn_credential_challenge_hmac_match?(hmac)
       true
     end
