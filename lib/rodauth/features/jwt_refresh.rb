@@ -87,9 +87,9 @@ module Rodauth
     def jwt_session_hash
       h = super
       t = Time.now.to_i
-      h[convert_session_key(:exp)] = t + jwt_access_token_period
-      h[convert_session_key(:iat)] = t
-      h[convert_session_key(:nbf)] = t - jwt_access_token_not_before_period
+      h[normalize_session_or_flash_key(:exp)] = t + jwt_access_token_period
+      h[normalize_session_or_flash_key(:iat)] = t
+      h[normalize_session_or_flash_key(:nbf)] = t - jwt_access_token_not_before_period
       h
     end
 

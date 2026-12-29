@@ -530,6 +530,31 @@ describe 'Rodauth login feature' do
     res.must_equal [400, {"error"=>"invalid JWT format or claim in Authorization header"}]
   end
 
+  it "should expire access tokens when session_key_prefix is used" do
+    period = -2
+    rodauth do
+      enable :login, :jwt_refresh
+      jwt_secret '1'
+      session_key_prefix 'secondary_'
+      jwt_access_token_period{period}
+      expired_jwt_access_token_status 401
+    end
+    roda(:jwt) do |r|
+      r.rodauth
+      rodauth.require_authentication
+      response[CONTENT_TYPE_KEY] = 'application/json'
+      {'authenticated_by' => rodauth.authenticated_by}.to_json
+    end
+
+    jwt_refresh_login
+    json_request('/').must_equal [401, {"error"=>"expired JWT access token"}]
+
+    @authorization = nil
+    period = 1800
+    jwt_refresh_login
+    json_request('/').must_equal [200, {'authenticated_by'=>["password"]}]
+  end
+
   it "should allow refreshing token when providing expired access token if configured" do
     period = -2
     rodauth do
