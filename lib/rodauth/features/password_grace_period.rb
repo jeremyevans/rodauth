@@ -16,7 +16,9 @@ module Rodauth
 
     def password_match?(_)
       if v = super
-        @last_password_entry = set_last_password_entry
+        @last_password_entry = Time.now.to_i
+        # Only the password of the session's account starts the grace period
+        set_last_password_entry unless account && account_session_value != session_value
       end
       v
     end

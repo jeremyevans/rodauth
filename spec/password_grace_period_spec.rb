@@ -184,4 +184,84 @@ describe 'Rodauth password grace period feature' do
     page.find('#notice_flash').text.must_equal "Your password has been changed"
     page.current_path.must_equal '/'
   end
+
+  def grace_period_allow_already_logged_in_app(*features, &block)
+    @allow_already_logged_in = true
+    rodauth do
+      enable :login, :create_account, :change_password, :password_grace_period, :internal_request, *features
+      already_logged_in{}
+      domain 'example.com'
+      instance_exec(&block) if block
+    end
+    roda do |r|
+      r.rodauth
+      r.get "grace-period-expire" do
+        session[rodauth.last_password_entry_session_key] = Time.now.to_i - 400
+        ''
+      end
+      r.root{view :content=>rodauth.password_recently_entered?.inspect}
+    end
+    app.rodauth.create_account(:login=>'foo2@example.com', :password=>'sekret2')
+  end
+
+  def grace_period_must_be_expired
+    visit '/'
+    page.html.must_include 'false'
+    visit '/change-password'
+    fill_in 'New Password', :with=>'sekret3'
+    fill_in 'Confirm Password', :with=>'sekret3'
+    click_button 'Change Password'
+    page.find('#error_flash').text.must_equal "There was an error changing your password"
+  end
+
+  it "should not start grace period when resetting password of a different account to its current password" do
+    grace_period_allow_already_logged_in_app(:reset_password)
+    app.rodauth.reset_password_request(:account_login=>'foo2@example.com')
+    link = email_link(/(\/reset-password\?key=.+)$/, 'foo2@example.com')
+
+    login
+    visit '/grace-period-expire'
+
+    visit link
+    fill_in 'Password', :with=>'sekret2'
+    fill_in 'Confirm Password', :with=>'sekret2'
+    click_button 'Reset Password'
+    page.find('#error_flash').text.must_equal "There was an error resetting your password"
+
+    grace_period_must_be_expired
+  end
+
+  it "should not start grace period when unlocking a different account" do
+    grace_period_allow_already_logged_in_app(:lockout) do
+      unlock_account_requires_password? true
+      unlock_account_autologin? false
+    end
+    app.rodauth.lock_account(:account_login=>'foo2@example.com')
+    app.rodauth.unlock_account_request(:account_login=>'foo2@example.com')
+    link = email_link(/(\/unlock-account\?key=.+)$/, 'foo2@example.com')
+
+    login
+    visit '/grace-period-expire'
+
+    visit link
+    fill_in 'Password', :with=>'sekret2'
+    click_button 'Unlock Account'
+    page.find('#notice_flash').text.must_equal "Your account has been unlocked"
+
+    grace_period_must_be_expired
+  end
+
+  it "should not start grace period when login to a different account is refused after the password check" do
+    grace_period_allow_already_logged_in_app(:account_expiration)
+    old = Time.now - 86400*400
+    DB[:account_activity_times].where(:id=>DB[:accounts].where(:email=>'foo2@example.com').select(:id)).update(:last_activity_at=>old, :last_login_at=>old).must_equal 1
+
+    login
+    visit '/grace-period-expire'
+
+    login(:login=>'foo2@example.com', :pass=>'sekret2')
+    page.find('#error_flash').text.must_equal "You cannot log into this account as it has expired"
+
+    grace_period_must_be_expired
+  end
 end
