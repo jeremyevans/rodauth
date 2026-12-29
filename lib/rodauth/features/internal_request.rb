@@ -206,6 +206,14 @@ module Rodauth
       _account_from_id(session_value, status_id)
     end
 
+    # The email auth key is the credential to check, so an account option
+    # does not replace it, but the key must be for that account.
+    def _account_from_email_auth_key(token)
+      id = remove_session_value(session_key)
+      account = super
+      account if account && (id.nil? || account[account_id_column].to_s == id.to_s)
+    end
+
     def _set_internal_request_return_value(value)
       @internal_request_return_value_set = true
       @internal_request_return_value = value

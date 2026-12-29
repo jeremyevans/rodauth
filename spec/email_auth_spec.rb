@@ -391,4 +391,36 @@ describe 'Rodauth email auth feature' do
     page.find('#notice_flash').text.must_equal 'You have been logged in'
     page.current_path.must_equal '/'
   end
+
+  [:account_id, :account_login].each do |option|
+    it "should check the key in internal requests if :#{option} is given" do
+      rodauth do
+        enable :login, :email_auth, :internal_request
+        domain 'example.com'
+      end
+      roda do |r|
+      end
+
+      new_key = lambda do |login|
+        app.rodauth.email_auth_request(:login=>login)
+        email_link(/key=(.+)$/, login)[4..-1]
+      end
+
+      account_id = DB[:accounts].get(:id)
+      DB[:accounts].insert(:email=>'foo2@example.com', :status_id=>2)
+      opts = {option=>(option == :account_id ? account_id : 'foo@example.com')}
+      key = new_key.call('foo@example.com')
+      other_key = new_key.call('foo2@example.com')
+
+      [key[0...-1], other_key, 'x', nil].each do |wrong_key|
+        app.rodauth.valid_email_auth?(opts.merge(:email_auth_key=>wrong_key)).must_equal false
+        proc do
+          app.rodauth.email_auth(opts.merge(:email_auth_key=>wrong_key))
+        end.must_raise Rodauth::InternalRequestError
+      end
+
+      app.rodauth.valid_email_auth?(opts.merge(:email_auth_key=>key)).must_equal true
+      app.rodauth.email_auth(opts.merge(:email_auth_key=>new_key.call('foo@example.com'))).must_equal account_id
+    end
+  end
 end
