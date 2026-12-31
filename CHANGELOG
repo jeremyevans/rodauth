@@ -1,5 +1,7 @@
 === master
 
+* Avoid raising database errors for invalid remember cookie values (jeremyevans)
+
 * Add internal_request_fail_closed? configuration method to treat internal requests that do not explicitly indicate success as failures (jeremyevans)
 
 === 2.53.0 (2026-12-28)

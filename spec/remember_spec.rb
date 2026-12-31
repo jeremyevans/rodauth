@@ -803,8 +803,10 @@ describe 'Rodauth remember feature' do
       enable :login, :logout, :remember, :active_sessions
       extend_remember_deadline? true
       after_login{remember_login}
+      skip_status_checks? false
     end
     roda do |r|
+      rodauth.account_from_session if r.params['load_account']
       rodauth.load_memory
       rodauth.check_active_session
       r.rodauth
@@ -854,5 +856,30 @@ describe 'Rodauth remember feature' do
     visit '/'
     page.body.must_include 'Logged In'
     page.body.wont_include 'Not Logged In'
+  end
+
+  it "should still extend the remember deadline if the account was already retrieved from the session" do
+    DB[:account_remember_keys].update(:deadline=>Time.now + 10)
+    visit '/?load_account=1'
+    page.body.must_include 'Logged In'
+    page.body.wont_include 'Not Logged In'
+    DB[:account_remember_keys].where{deadline > Time.now + 13*86400}.count.must_equal 1
+  end
+
+  it "should still clear session for closed accounts if the remember cookie is not valid" do
+    remove_cookie('_remember')
+    DB[:accounts].update(:status_id=>3)
+    visit '/'
+    page.body.must_include 'Not Logged In'
+  end
+
+  it "should ignore remember cookies with invalid account ids when not logged in" do
+    remove_cookie('rack.session')
+    ['abc_def', '99999999999999999999_def', '_def'].each do |cookie|
+      set_cookie('_remember', cookie)
+      visit '/'
+      page.body.must_include 'Not Logged In'
+      get_cookie('_remember').to_s.must_equal ''
+    end
   end
 end

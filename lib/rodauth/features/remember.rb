@@ -95,7 +95,7 @@ module Rodauth
     def remembered_session_id
       return unless cookie = _get_remember_cookie
       id, key = cookie.split('_', 2)
-      return unless id && key
+      return unless key && (id = convert_token_id(id))
 
       actual, deadline = active_remember_key_ds(id).get([remember_key_column, remember_deadline_column])
       return unless actual
@@ -118,9 +118,14 @@ module Rodauth
     def load_memory
       if logged_in?
         if extend_remember_deadline_while_logged_in?
-          if account_from_session
+          if @account_retrieval_type == :session ? account : account_from_session
             # Only extend the token if the browser still has a valid one
-            extend_remember_deadline if remembered_session_id.to_s == session_value.to_s
+            if remembered_session_id.to_s == session_value.to_s
+              extend_remember_deadline
+            else
+              # Avoid checking again until the next extend period
+              set_session_value(remember_deadline_extended_session_key, Time.now.to_i)
+            end
           else
             forget_login
             clear_session
