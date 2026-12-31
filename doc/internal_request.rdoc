@@ -204,7 +204,7 @@ The +email_auth+ method determines if the given email authentication
 key is valid.
 
 This method will return the account id if the authentication key is
-valid.
+valid, and delete the key from the database if it is.
 
 Options:
 +:email_auth_key+ :: (required) The email authentication key for the account.
@@ -212,7 +212,7 @@ Options:
 ==== valid_email_auth?
 
 The +valid_email_auth?+ method returns whether the given email
-authentication key is valid.
+authentication key is valid, and delete the key from the database if it is.
 
 Options:
 +:email_auth_key+ :: (required) The email authentication key for the account.

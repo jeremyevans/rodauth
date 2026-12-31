@@ -420,7 +420,13 @@ describe 'Rodauth email auth feature' do
       end
 
       app.rodauth.valid_email_auth?(opts.merge(:email_auth_key=>key)).must_equal true
-      app.rodauth.email_auth(opts.merge(:email_auth_key=>new_key.call('foo@example.com'))).must_equal account_id
+      app.rodauth.valid_email_auth?(opts.merge(:email_auth_key=>key)).must_equal false
+
+      key = new_key.call('foo@example.com')
+      app.rodauth.email_auth(opts.merge(:email_auth_key=>key)).must_equal account_id
+      proc do
+        app.rodauth.email_auth(opts.merge(:email_auth_key=>key))
+      end.must_raise Rodauth::InternalRequestError
     end
   end
 end
