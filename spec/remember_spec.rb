@@ -804,6 +804,7 @@ describe 'Rodauth remember feature' do
       extend_remember_deadline? true
       after_login{remember_login}
       skip_status_checks? false
+      convert_token_id{|v| v if v =~ /\A[-\h]{36}\z/} if ENV['RODAUTH_SPEC_UUID']
     end
     roda do |r|
       rodauth.account_from_session if r.params['load_account']
