@@ -939,7 +939,7 @@ Rodauth
 <tr class='top-aligned-row context-row'>
 <td class='context-item-name'>MINOR</td>
 <td>=</td>
-<td class='context-item-value'>53</td>
+<td class='context-item-value'>54</td>
 <td>&nbsp;</td>
 <td class='context-item-desc'>
 <p>The minor version of <a href="Rodauth.html"><code>Rodauth</code></a>, updated for new feature releases of <a href="Rodauth.html"><code>Rodauth</code></a>.</p>
@@ -1470,21 +1470,21 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-_account_from_refresh_token-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">124</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_account_from_refresh_token</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">125</span>   <span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">126</span> 
-<span class="line-num">127</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">key</span> <span class="ruby-operator">&amp;&amp;</span>
-<span class="line-num">128</span>          (<span class="ruby-identifier">id</span>.<span class="ruby-identifier">to_s</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">session_value</span>.<span class="ruby-identifier">to_s</span>) <span class="ruby-operator">&amp;&amp;</span>
-<span class="line-num">129</span>          (<span class="ruby-identifier">actual</span> = <span class="ruby-identifier">get_active_refresh_token</span>(<span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>)) <span class="ruby-operator">&amp;&amp;</span>
-<span class="line-num">130</span>          (<span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">convert_token_key</span>(<span class="ruby-identifier">actual</span>)) <span class="ruby-operator">||</span> (<span class="ruby-identifier">hmac_secret_rotation?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">compute_old_hmac</span>(<span class="ruby-identifier">actual</span>)))) <span class="ruby-operator">&amp;&amp;</span>
-<span class="line-num">131</span>          <span class="ruby-identifier">jwt_refresh_token_match?</span>(<span class="ruby-identifier">key</span>)
-<span class="line-num">132</span>     <span class="ruby-keyword">return</span>
-<span class="line-num">133</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">134</span> 
-<span class="line-num">135</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">account_ds</span>(<span class="ruby-identifier">id</span>)
-<span class="line-num">136</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">where</span>(<span class="ruby-identifier">account_session_status_filter</span>) <span class="ruby-keyword">unless</span> <span class="ruby-identifier">skip_status_checks?</span>
-<span class="line-num">137</span>   <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">first</span>
-<span class="line-num">138</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">133</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_account_from_refresh_token</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">134</span>   <span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">135</span> 
+<span class="line-num">136</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">key</span> <span class="ruby-operator">&amp;&amp;</span>
+<span class="line-num">137</span>          (<span class="ruby-identifier">id</span>.<span class="ruby-identifier">to_s</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">session_value</span>.<span class="ruby-identifier">to_s</span>) <span class="ruby-operator">&amp;&amp;</span>
+<span class="line-num">138</span>          (<span class="ruby-identifier">actual</span> = <span class="ruby-identifier">get_active_refresh_token</span>(<span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>)) <span class="ruby-operator">&amp;&amp;</span>
+<span class="line-num">139</span>          (<span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">convert_token_key</span>(<span class="ruby-identifier">actual</span>)) <span class="ruby-operator">||</span> (<span class="ruby-identifier">hmac_secret_rotation?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">key</span>, <span class="ruby-identifier">compute_old_hmac</span>(<span class="ruby-identifier">actual</span>)))) <span class="ruby-operator">&amp;&amp;</span>
+<span class="line-num">140</span>          <span class="ruby-identifier">jwt_refresh_token_match?</span>(<span class="ruby-identifier">key</span>)
+<span class="line-num">141</span>     <span class="ruby-keyword">return</span>
+<span class="line-num">142</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">143</span> 
+<span class="line-num">144</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">account_ds</span>(<span class="ruby-identifier">id</span>)
+<span class="line-num">145</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">where</span>(<span class="ruby-identifier">account_session_status_filter</span>) <span class="ruby-keyword">unless</span> <span class="ruby-identifier">skip_status_checks?</span>
+<span class="line-num">146</span>   <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">first</span>
+<span class="line-num">147</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-_account_from_reset_password_key'>
@@ -1601,15 +1601,15 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-_account_refresh_token_split-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">140</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">141</span>   <span class="ruby-identifier">id</span>, <span class="ruby-identifier">token</span> = <span class="ruby-identifier">split_token</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">142</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">token</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">id</span> = <span class="ruby-identifier">convert_token_id</span>(<span class="ruby-identifier">id</span>))
-<span class="line-num">143</span> 
-<span class="line-num">144</span>   <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span> = <span class="ruby-identifier">split_token</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">145</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">key</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">token_id</span> = <span class="ruby-identifier">convert_token_id</span>(<span class="ruby-identifier">token_id</span>))
-<span class="line-num">146</span> 
-<span class="line-num">147</span>   [<span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span>]
-<span class="line-num">148</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">149</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">150</span>   <span class="ruby-identifier">id</span>, <span class="ruby-identifier">token</span> = <span class="ruby-identifier">split_token</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">151</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">token</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">id</span> = <span class="ruby-identifier">convert_token_id</span>(<span class="ruby-identifier">id</span>))
+<span class="line-num">152</span> 
+<span class="line-num">153</span>   <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span> = <span class="ruby-identifier">split_token</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">154</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">key</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">token_id</span> = <span class="ruby-identifier">convert_token_id</span>(<span class="ruby-identifier">token_id</span>))
+<span class="line-num">155</span> 
+<span class="line-num">156</span>   [<span class="ruby-identifier">id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">key</span>]
+<span class="line-num">157</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-_around_rodauth'>
@@ -1755,9 +1755,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-_get_remember_cookie-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">241</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_get_remember_cookie</span>
-<span class="line-num">242</span>   <span class="ruby-identifier">request</span>.<span class="ruby-identifier">cookies</span>[<span class="ruby-identifier">remember_cookie_key</span>]
-<span class="line-num">243</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">247</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_get_remember_cookie</span>
+<span class="line-num">248</span>   <span class="ruby-identifier">request</span>.<span class="ruby-identifier">cookies</span>[<span class="ruby-identifier">remember_cookie_key</span>]
+<span class="line-num">249</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-_get_unlock_account_key'>
@@ -2301,15 +2301,15 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-_set_remember_cookie-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">190</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_set_remember_cookie</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_value</span>, <span class="ruby-identifier">deadline</span>)
-<span class="line-num">191</span>   <span class="ruby-identifier">opts</span> = <span class="ruby-constant">Hash</span>[<span class="ruby-identifier">remember_cookie_options</span>]
-<span class="line-num">192</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:value</span>] = <span class="ruby-node">&quot;#{account_id}_#{convert_token_key(remember_key_value)}&quot;</span>
-<span class="line-num">193</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:expires</span>] = <span class="ruby-identifier">convert_timestamp</span>(<span class="ruby-identifier">deadline</span>)
-<span class="line-num">194</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:path</span>] = <span class="ruby-string">&quot;/&quot;</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:path</span>)
-<span class="line-num">195</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:httponly</span>] = <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:httponly</span>) <span class="ruby-operator">||</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:http_only</span>)
-<span class="line-num">196</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:secure</span>] = <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:secure</span>) <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">request</span>.<span class="ruby-identifier">ssl?</span>
-<span class="line-num">197</span>   <span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Utils</span>.<span class="ruby-identifier">set_cookie_header!</span>(<span class="ruby-identifier">response</span>.<span class="ruby-identifier">headers</span>, <span class="ruby-identifier">remember_cookie_key</span>, <span class="ruby-identifier">opts</span>)
-<span class="line-num">198</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">196</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">_set_remember_cookie</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_value</span>, <span class="ruby-identifier">deadline</span>)
+<span class="line-num">197</span>   <span class="ruby-identifier">opts</span> = <span class="ruby-constant">Hash</span>[<span class="ruby-identifier">remember_cookie_options</span>]
+<span class="line-num">198</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:value</span>] = <span class="ruby-node">&quot;#{account_id}_#{convert_token_key(remember_key_value)}&quot;</span>
+<span class="line-num">199</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:expires</span>] = <span class="ruby-identifier">convert_timestamp</span>(<span class="ruby-identifier">deadline</span>)
+<span class="line-num">200</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:path</span>] = <span class="ruby-string">&quot;/&quot;</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:path</span>)
+<span class="line-num">201</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:httponly</span>] = <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:httponly</span>) <span class="ruby-operator">||</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:http_only</span>)
+<span class="line-num">202</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:secure</span>] = <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:secure</span>) <span class="ruby-operator">||</span> <span class="ruby-operator">!</span><span class="ruby-identifier">request</span>.<span class="ruby-identifier">ssl?</span>
+<span class="line-num">203</span>   <span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Utils</span>.<span class="ruby-identifier">set_cookie_header!</span>(<span class="ruby-identifier">response</span>.<span class="ruby-identifier">headers</span>, <span class="ruby-identifier">remember_cookie_key</span>, <span class="ruby-identifier">opts</span>)
+<span class="line-num">204</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-_setup_account_lockouts_hash'>
@@ -2761,10 +2761,10 @@ Rodauth
 <a class='source-toggle' href='#' onclick='toggleCode(&#39;method-i-account_from_refresh_token-source&#39;); return false'>
 [show source]
 </a>
-<pre id='method-i-account_from_refresh_token-source'>   <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">96</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">account_from_refresh_token</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">97</span>   <span class="ruby-identifier">set_account</span>(<span class="ruby-identifier">_account_from_refresh_token</span>(<span class="ruby-identifier">token</span>), <span class="ruby-value">:jwt_refresh</span>)
-<span class="line-num">98</span> <span class="ruby-keyword">end</span></pre>
+<pre id='method-i-account_from_refresh_token-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
+<span class="line-num">105</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">account_from_refresh_token</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">106</span>   <span class="ruby-identifier">set_account</span>(<span class="ruby-identifier">_account_from_refresh_token</span>(<span class="ruby-identifier">token</span>), <span class="ruby-value">:jwt_refresh</span>)
+<span class="line-num">107</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-account_from_remember_cookie'>
@@ -2781,25 +2781,25 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-account_from_remember_cookie-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">221</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">account_from_remember_cookie</span>
-<span class="line-num">222</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">id</span> = <span class="ruby-identifier">remembered_session_id</span>
-<span class="line-num">223</span>     <span class="ruby-comment"># Only set expired cookie if there is already a cookie set.</span>
-<span class="line-num">224</span>     <span class="ruby-identifier">forget_login</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">_get_remember_cookie</span>
-<span class="line-num">225</span>     <span class="ruby-keyword">return</span>
-<span class="line-num">226</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">227</span> 
-<span class="line-num">228</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">session_key</span>, <span class="ruby-identifier">id</span>)
-<span class="line-num">229</span>   <span class="ruby-identifier">account_from_session</span>
-<span class="line-num">230</span>   <span class="ruby-identifier">remove_session_value</span>(<span class="ruby-identifier">session_key</span>)
-<span class="line-num">231</span> 
-<span class="line-num">232</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">account</span>
-<span class="line-num">233</span>     <span class="ruby-identifier">remove_remember_key</span>(<span class="ruby-identifier">id</span>)
-<span class="line-num">234</span>     <span class="ruby-identifier">forget_login</span>
-<span class="line-num">235</span>     <span class="ruby-keyword">return</span>
-<span class="line-num">236</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">227</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">account_from_remember_cookie</span>
+<span class="line-num">228</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">id</span> = <span class="ruby-identifier">remembered_session_id</span>
+<span class="line-num">229</span>     <span class="ruby-comment"># Only set expired cookie if there is already a cookie set.</span>
+<span class="line-num">230</span>     <span class="ruby-identifier">forget_login</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">_get_remember_cookie</span>
+<span class="line-num">231</span>     <span class="ruby-keyword">return</span>
+<span class="line-num">232</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">233</span> 
+<span class="line-num">234</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">session_key</span>, <span class="ruby-identifier">id</span>)
+<span class="line-num">235</span>   <span class="ruby-identifier">account_from_session</span>
+<span class="line-num">236</span>   <span class="ruby-identifier">remove_session_value</span>(<span class="ruby-identifier">session_key</span>)
 <span class="line-num">237</span> 
-<span class="line-num">238</span>   <span class="ruby-identifier">account</span>
-<span class="line-num">239</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">238</span>   <span class="ruby-keyword">unless</span> <span class="ruby-identifier">account</span>
+<span class="line-num">239</span>     <span class="ruby-identifier">remove_remember_key</span>(<span class="ruby-identifier">id</span>)
+<span class="line-num">240</span>     <span class="ruby-identifier">forget_login</span>
+<span class="line-num">241</span>     <span class="ruby-keyword">return</span>
+<span class="line-num">242</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">243</span> 
+<span class="line-num">244</span>   <span class="ruby-identifier">account</span>
+<span class="line-num">245</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-account_from_reset_password_key'>
@@ -3225,9 +3225,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-active_remember_key_ds-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">269</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">active_remember_key_ds</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
-<span class="line-num">270</span>   <span class="ruby-identifier">remember_key_ds</span>(<span class="ruby-identifier">id</span>).<span class="ruby-identifier">where</span>(<span class="ruby-constant">Sequel</span>.<span class="ruby-identifier">expr</span>(<span class="ruby-identifier">remember_deadline_column</span>) <span class="ruby-operator">&gt;</span> <span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>)
-<span class="line-num">271</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">275</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">active_remember_key_ds</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
+<span class="line-num">276</span>   <span class="ruby-identifier">remember_key_ds</span>(<span class="ruby-identifier">id</span>).<span class="ruby-identifier">where</span>(<span class="ruby-constant">Sequel</span>.<span class="ruby-identifier">expr</span>(<span class="ruby-identifier">remember_deadline_column</span>) <span class="ruby-operator">&gt;</span> <span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>)
+<span class="line-num">277</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-active_sessions_ds'>
@@ -3456,16 +3456,16 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-add_remember_key-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">163</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">add_remember_key</span>
-<span class="line-num">164</span>   <span class="ruby-identifier">hash</span> = {<span class="ruby-identifier">remember_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">remember_key_value</span>}
-<span class="line-num">165</span>   <span class="ruby-identifier">set_deadline_value</span>(<span class="ruby-identifier">hash</span>, <span class="ruby-identifier">remember_deadline_column</span>, <span class="ruby-identifier">remember_deadline_interval</span>)
-<span class="line-num">166</span> 
-<span class="line-num">167</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">e</span> = <span class="ruby-identifier">raised_uniqueness_violation</span>{<span class="ruby-identifier">remember_key_ds</span>.<span class="ruby-identifier">insert</span>(<span class="ruby-identifier">hash</span>)}
-<span class="line-num">168</span>     <span class="ruby-comment"># If inserting into the remember key table causes a violation, we can pull the</span>
-<span class="line-num">169</span>     <span class="ruby-comment"># existing row from the table.  If there is no invalid row, we can then reraise.</span>
-<span class="line-num">170</span>     <span class="ruby-identifier">raise</span> <span class="ruby-identifier">e</span> <span class="ruby-keyword">unless</span> <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_key_column</span>)
-<span class="line-num">171</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">172</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">169</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">add_remember_key</span>
+<span class="line-num">170</span>   <span class="ruby-identifier">hash</span> = {<span class="ruby-identifier">remember_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">remember_key_value</span>}
+<span class="line-num">171</span>   <span class="ruby-identifier">set_deadline_value</span>(<span class="ruby-identifier">hash</span>, <span class="ruby-identifier">remember_deadline_column</span>, <span class="ruby-identifier">remember_deadline_interval</span>)
+<span class="line-num">172</span> 
+<span class="line-num">173</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">e</span> = <span class="ruby-identifier">raised_uniqueness_violation</span>{<span class="ruby-identifier">remember_key_ds</span>.<span class="ruby-identifier">insert</span>(<span class="ruby-identifier">hash</span>)}
+<span class="line-num">174</span>     <span class="ruby-comment"># If inserting into the remember key table causes a violation, we can pull the</span>
+<span class="line-num">175</span>     <span class="ruby-comment"># existing row from the table.  If there is no invalid row, we can then reraise.</span>
+<span class="line-num">176</span>     <span class="ruby-identifier">raise</span> <span class="ruby-identifier">e</span> <span class="ruby-keyword">unless</span> <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_key_column</span>)
+<span class="line-num">177</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">178</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-add_webauthn_credential'>
@@ -3633,10 +3633,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-after_logout-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">245</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">after_logout</span>
-<span class="line-num">246</span>   <span class="ruby-identifier">forget_login</span>
-<span class="line-num">247</span>   <span class="ruby-keyword">super</span> <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-keyword">super</span>)
-<span class="line-num">248</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">251</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">after_logout</span>
+<span class="line-num">252</span>   <span class="ruby-identifier">forget_login</span>
+<span class="line-num">253</span>   <span class="ruby-keyword">super</span> <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-keyword">super</span>)
+<span class="line-num">254</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-after_otp_authentication_failure'>
@@ -3805,10 +3805,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-after_reset_password-source'>   <span class="ruby-comment"># File lib/rodauth/features/password_grace_period.rb</span>
-<span class="line-num">49</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">after_reset_password</span>
-<span class="line-num">50</span>   <span class="ruby-keyword">super</span> <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-keyword">super</span>)
-<span class="line-num">51</span>   <span class="ruby-ivar">@last_password_entry</span> = <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
-<span class="line-num">52</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">51</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">after_reset_password</span>
+<span class="line-num">52</span>   <span class="ruby-keyword">super</span> <span class="ruby-keyword">if</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-keyword">super</span>)
+<span class="line-num">53</span>   <span class="ruby-ivar">@last_password_entry</span> = <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
+<span class="line-num">54</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-after_sms_confirm'>
@@ -6171,9 +6171,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-disable_remember_login-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">159</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">disable_remember_login</span>
-<span class="line-num">160</span>   <span class="ruby-identifier">remove_remember_key</span>
-<span class="line-num">161</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">165</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">disable_remember_login</span>
+<span class="line-num">166</span>   <span class="ruby-identifier">remove_remember_key</span>
+<span class="line-num">167</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-domain'>
@@ -6367,10 +6367,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-extend_remember_deadline-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">216</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">extend_remember_deadline</span>
-<span class="line-num">217</span>   <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">update</span>(<span class="ruby-identifier">remember_deadline_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-constant">Sequel</span>.<span class="ruby-identifier">date_add</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>, <span class="ruby-identifier">remember_period</span>))
-<span class="line-num">218</span>   <span class="ruby-identifier">remember_login</span>
-<span class="line-num">219</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">222</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">extend_remember_deadline</span>
+<span class="line-num">223</span>   <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">update</span>(<span class="ruby-identifier">remember_deadline_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-constant">Sequel</span>.<span class="ruby-identifier">date_add</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span>, <span class="ruby-identifier">remember_period</span>))
+<span class="line-num">224</span>   <span class="ruby-identifier">remember_login</span>
+<span class="line-num">225</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-extend_remember_deadline_while_logged_in-3F'>
@@ -6387,17 +6387,17 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-extend_remember_deadline_while_logged_in-3F-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">204</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">extend_remember_deadline_while_logged_in?</span>
-<span class="line-num">205</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">false</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">extend_remember_deadline?</span>
-<span class="line-num">206</span> 
-<span class="line-num">207</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">extended_at</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">remember_deadline_extended_session_key</span>]
-<span class="line-num">208</span>     <span class="ruby-identifier">extended_at</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">extend_remember_deadline_period</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
-<span class="line-num">209</span>   <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">logged_in_via_remember_key?</span>
-<span class="line-num">210</span>     <span class="ruby-comment"># Handle existing sessions before the change to extend remember deadline</span>
-<span class="line-num">211</span>     <span class="ruby-comment"># while logged in.</span>
-<span class="line-num">212</span>     <span class="ruby-keyword">true</span>
-<span class="line-num">213</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">214</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">210</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">extend_remember_deadline_while_logged_in?</span>
+<span class="line-num">211</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">false</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">extend_remember_deadline?</span>
+<span class="line-num">212</span> 
+<span class="line-num">213</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">extended_at</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">remember_deadline_extended_session_key</span>]
+<span class="line-num">214</span>     <span class="ruby-identifier">extended_at</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">extend_remember_deadline_period</span> <span class="ruby-operator">&lt;</span> <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
+<span class="line-num">215</span>   <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">logged_in_via_remember_key?</span>
+<span class="line-num">216</span>     <span class="ruby-comment"># Handle existing sessions before the change to extend remember deadline</span>
+<span class="line-num">217</span>     <span class="ruby-comment"># while logged in.</span>
+<span class="line-num">218</span>     <span class="ruby-keyword">true</span>
+<span class="line-num">219</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">220</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-extract_password_hash_cost'>
@@ -6534,11 +6534,11 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-forget_login-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">142</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">forget_login</span>
-<span class="line-num">143</span>   <span class="ruby-identifier">opts</span> = <span class="ruby-constant">Hash</span>[<span class="ruby-identifier">remember_cookie_options</span>]
-<span class="line-num">144</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:path</span>] = <span class="ruby-string">&quot;/&quot;</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:path</span>)
-<span class="line-num">145</span>   <span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Utils</span>.<span class="ruby-identifier">delete_cookie_header!</span>(<span class="ruby-identifier">response</span>.<span class="ruby-identifier">headers</span>, <span class="ruby-identifier">remember_cookie_key</span>, <span class="ruby-identifier">opts</span>)
-<span class="line-num">146</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">148</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">forget_login</span>
+<span class="line-num">149</span>   <span class="ruby-identifier">opts</span> = <span class="ruby-constant">Hash</span>[<span class="ruby-identifier">remember_cookie_options</span>]
+<span class="line-num">150</span>   <span class="ruby-identifier">opts</span>[<span class="ruby-value">:path</span>] = <span class="ruby-string">&quot;/&quot;</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">opts</span>.<span class="ruby-identifier">key?</span>(<span class="ruby-value">:path</span>)
+<span class="line-num">151</span>   <span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Utils</span>.<span class="ruby-identifier">delete_cookie_header!</span>(<span class="ruby-identifier">response</span>.<span class="ruby-identifier">headers</span>, <span class="ruby-identifier">remember_cookie_key</span>, <span class="ruby-identifier">opts</span>)
+<span class="line-num">152</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-formatted_field_error'>
@@ -6639,10 +6639,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-generate_refresh_token-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">200</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">generate_refresh_token</span>
-<span class="line-num">201</span>   <span class="ruby-identifier">hash</span> = <span class="ruby-identifier">jwt_refresh_token_insert_hash</span>
-<span class="line-num">202</span>   [<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">jwt_refresh_token_ds</span>.<span class="ruby-identifier">insert</span>(<span class="ruby-identifier">hash</span>), <span class="ruby-identifier">convert_token_key</span>(<span class="ruby-identifier">hash</span>[<span class="ruby-identifier">jwt_refresh_token_key_column</span>])].<span class="ruby-identifier">join</span>(<span class="ruby-identifier">token_separator</span>)
-<span class="line-num">203</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">209</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">generate_refresh_token</span>
+<span class="line-num">210</span>   <span class="ruby-identifier">hash</span> = <span class="ruby-identifier">jwt_refresh_token_insert_hash</span>
+<span class="line-num">211</span>   [<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">jwt_refresh_token_ds</span>.<span class="ruby-identifier">insert</span>(<span class="ruby-identifier">hash</span>), <span class="ruby-identifier">convert_token_key</span>(<span class="ruby-identifier">hash</span>[<span class="ruby-identifier">jwt_refresh_token_key_column</span>])].<span class="ruby-identifier">join</span>(<span class="ruby-identifier">token_separator</span>)
+<span class="line-num">212</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-generate_remember_key_value'>
@@ -6659,9 +6659,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-generate_remember_key_value-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">257</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">generate_remember_key_value</span>
-<span class="line-num">258</span>   <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">random_key</span>
-<span class="line-num">259</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">263</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">generate_remember_key_value</span>
+<span class="line-num">264</span>   <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">random_key</span>
+<span class="line-num">265</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-generate_reset_password_key_value'>
@@ -6754,18 +6754,18 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-get_active_refresh_token-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">169</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">get_active_refresh_token</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
-<span class="line-num">170</span>   <span class="ruby-identifier">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>).
-<span class="line-num">171</span>     <span class="ruby-identifier">where</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span> <span class="ruby-operator">&gt;</span> <span class="ruby-identifier">jwt_refresh_token_deadline_column</span>).
-<span class="line-num">172</span>     <span class="ruby-identifier">delete</span>
-<span class="line-num">173</span> 
-<span class="line-num">174</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
-<span class="line-num">175</span>   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@jwt_refresh_key_for_update</span>
-<span class="line-num">176</span>     <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">for_update</span>
-<span class="line-num">177</span>     <span class="ruby-ivar">@jwt_refresh_key_for_update</span> = <span class="ruby-keyword">nil</span>
-<span class="line-num">178</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">179</span>   <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">jwt_refresh_token_key_column</span>)
-<span class="line-num">180</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">178</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">get_active_refresh_token</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
+<span class="line-num">179</span>   <span class="ruby-identifier">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>).
+<span class="line-num">180</span>     <span class="ruby-identifier">where</span>(<span class="ruby-constant">Sequel</span><span class="ruby-operator">::</span><span class="ruby-constant">CURRENT_TIMESTAMP</span> <span class="ruby-operator">&gt;</span> <span class="ruby-identifier">jwt_refresh_token_deadline_column</span>).
+<span class="line-num">181</span>     <span class="ruby-identifier">delete</span>
+<span class="line-num">182</span> 
+<span class="line-num">183</span>   <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
+<span class="line-num">184</span>   <span class="ruby-keyword">if</span> <span class="ruby-ivar">@jwt_refresh_key_for_update</span>
+<span class="line-num">185</span>     <span class="ruby-identifier">ds</span> = <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">for_update</span>
+<span class="line-num">186</span>     <span class="ruby-ivar">@jwt_refresh_key_for_update</span> = <span class="ruby-keyword">nil</span>
+<span class="line-num">187</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">188</span>   <span class="ruby-identifier">ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">jwt_refresh_token_key_column</span>)
+<span class="line-num">189</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-get_activity_timestamp'>
@@ -6913,16 +6913,16 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-get_remember_key-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">148</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">get_remember_key</span>
-<span class="line-num">149</span>   <span class="ruby-keyword">unless</span> <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_key_column</span>)
-<span class="line-num">150</span>    <span class="ruby-identifier">generate_remember_key_value</span>
-<span class="line-num">151</span>    <span class="ruby-identifier">transaction</span> <span class="ruby-keyword">do</span>
-<span class="line-num">152</span>      <span class="ruby-identifier">remove_remember_key</span>
-<span class="line-num">153</span>      <span class="ruby-identifier">add_remember_key</span>
-<span class="line-num">154</span>    <span class="ruby-keyword">end</span>
-<span class="line-num">155</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">156</span>   <span class="ruby-keyword">nil</span>
-<span class="line-num">157</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">154</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">get_remember_key</span>
+<span class="line-num">155</span>   <span class="ruby-keyword">unless</span> <span class="ruby-ivar">@remember_key_value</span> = <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_key_column</span>)
+<span class="line-num">156</span>    <span class="ruby-identifier">generate_remember_key_value</span>
+<span class="line-num">157</span>    <span class="ruby-identifier">transaction</span> <span class="ruby-keyword">do</span>
+<span class="line-num">158</span>      <span class="ruby-identifier">remove_remember_key</span>
+<span class="line-num">159</span>      <span class="ruby-identifier">add_remember_key</span>
+<span class="line-num">160</span>    <span class="ruby-keyword">end</span>
+<span class="line-num">161</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">162</span>   <span class="ruby-keyword">nil</span>
+<span class="line-num">163</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-get_reset_password_email_last_sent'>
@@ -7438,11 +7438,11 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-internal_request_configuration-source'>    <span class="ruby-comment"># File lib/rodauth/features/internal_request.rb</span>
-<span class="line-num">395</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">internal_request_configuration</span>(<span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
-<span class="line-num">396</span>   <span class="ruby-ivar">@auth</span>.<span class="ruby-identifier">instance_exec</span> <span class="ruby-keyword">do</span>
-<span class="line-num">397</span>     (<span class="ruby-ivar">@internal_request_configuration_blocks</span> <span class="ruby-operator">||=</span> []) <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">block</span>
-<span class="line-num">398</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">399</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">432</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">internal_request_configuration</span>(<span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>)
+<span class="line-num">433</span>   <span class="ruby-ivar">@auth</span>.<span class="ruby-identifier">instance_exec</span> <span class="ruby-keyword">do</span>
+<span class="line-num">434</span>     (<span class="ruby-ivar">@internal_request_configuration_blocks</span> <span class="ruby-operator">||=</span> []) <span class="ruby-operator">&lt;&lt;</span> <span class="ruby-identifier">block</span>
+<span class="line-num">435</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">436</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-invalid_login_attempted'>
@@ -7646,9 +7646,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-jwt_refresh_token_account_ds-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">182</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>)
-<span class="line-num">183</span>   <span class="ruby-identifier">jwt_refresh_token_ds</span>.<span class="ruby-identifier">where</span>(<span class="ruby-identifier">jwt_refresh_token_account_id_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">account_id</span>)
-<span class="line-num">184</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">191</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>)
+<span class="line-num">192</span>   <span class="ruby-identifier">jwt_refresh_token_ds</span>.<span class="ruby-identifier">where</span>(<span class="ruby-identifier">jwt_refresh_token_account_id_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">account_id</span>)
+<span class="line-num">193</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-jwt_refresh_token_account_token_ds'>
@@ -7665,10 +7665,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-jwt_refresh_token_account_token_ds-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">186</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
-<span class="line-num">187</span>   <span class="ruby-identifier">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>).
-<span class="line-num">188</span>     <span class="ruby-identifier">where</span>(<span class="ruby-identifier">jwt_refresh_token_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">token_id</span>)
-<span class="line-num">189</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">195</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>)
+<span class="line-num">196</span>   <span class="ruby-identifier">jwt_refresh_token_account_ds</span>(<span class="ruby-identifier">account_id</span>).
+<span class="line-num">197</span>     <span class="ruby-identifier">where</span>(<span class="ruby-identifier">jwt_refresh_token_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">token_id</span>)
+<span class="line-num">198</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-jwt_refresh_token_ds'>
@@ -7685,9 +7685,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-jwt_refresh_token_ds-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">191</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_ds</span>
-<span class="line-num">192</span>   <span class="ruby-identifier">db</span>[<span class="ruby-identifier">jwt_refresh_token_table</span>]
-<span class="line-num">193</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">200</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_ds</span>
+<span class="line-num">201</span>   <span class="ruby-identifier">db</span>[<span class="ruby-identifier">jwt_refresh_token_table</span>]
+<span class="line-num">202</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-jwt_refresh_token_insert_hash'>
@@ -7704,11 +7704,11 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-jwt_refresh_token_insert_hash-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">205</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_insert_hash</span>
-<span class="line-num">206</span>   <span class="ruby-identifier">hash</span> = {<span class="ruby-identifier">jwt_refresh_token_account_id_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">jwt_refresh_token_key_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">random_key</span>}
-<span class="line-num">207</span>   <span class="ruby-identifier">set_deadline_value</span>(<span class="ruby-identifier">hash</span>, <span class="ruby-identifier">jwt_refresh_token_deadline_column</span>, <span class="ruby-identifier">jwt_refresh_token_deadline_interval</span>)
-<span class="line-num">208</span>   <span class="ruby-identifier">hash</span>
-<span class="line-num">209</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">214</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_insert_hash</span>
+<span class="line-num">215</span>   <span class="ruby-identifier">hash</span> = {<span class="ruby-identifier">jwt_refresh_token_account_id_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">jwt_refresh_token_key_column</span> <span class="ruby-operator">=&gt;</span> <span class="ruby-identifier">random_key</span>}
+<span class="line-num">216</span>   <span class="ruby-identifier">set_deadline_value</span>(<span class="ruby-identifier">hash</span>, <span class="ruby-identifier">jwt_refresh_token_deadline_column</span>, <span class="ruby-identifier">jwt_refresh_token_deadline_interval</span>)
+<span class="line-num">217</span>   <span class="ruby-identifier">hash</span>
+<span class="line-num">218</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-jwt_refresh_token_match-3F'>
@@ -7725,16 +7725,16 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-jwt_refresh_token_match-3F-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">158</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_match?</span>(<span class="ruby-identifier">key</span>)
-<span class="line-num">159</span>   <span class="ruby-comment"># We don&#39;t need to match tokens if we are requiring a valid current access token</span>
-<span class="line-num">160</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">allow_refresh_with_expired_jwt_access_token?</span>
-<span class="line-num">161</span> 
-<span class="line-num">162</span>   <span class="ruby-comment"># If allowing with expired jwt access token, check the expired session contains</span>
-<span class="line-num">163</span>   <span class="ruby-comment"># hmac matching submitted and active refresh token.</span>
-<span class="line-num">164</span>   <span class="ruby-identifier">s</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">jwt_refresh_token_hmac_session_key</span>].<span class="ruby-identifier">to_s</span>
-<span class="line-num">165</span>   <span class="ruby-identifier">h</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">jwt_refresh_token_data_session_key</span>].<span class="ruby-identifier">to_s</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">key</span>
-<span class="line-num">166</span>   <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">compute_hmac</span>(<span class="ruby-identifier">h</span>), <span class="ruby-identifier">s</span>) <span class="ruby-operator">||</span> (<span class="ruby-identifier">hmac_secret_rotation?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">compute_old_hmac</span>(<span class="ruby-identifier">h</span>), <span class="ruby-identifier">s</span>))
-<span class="line-num">167</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">167</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">jwt_refresh_token_match?</span>(<span class="ruby-identifier">key</span>)
+<span class="line-num">168</span>   <span class="ruby-comment"># We don&#39;t need to match tokens if we are requiring a valid current access token</span>
+<span class="line-num">169</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">true</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">allow_refresh_with_expired_jwt_access_token?</span>
+<span class="line-num">170</span> 
+<span class="line-num">171</span>   <span class="ruby-comment"># If allowing with expired jwt access token, check the expired session contains</span>
+<span class="line-num">172</span>   <span class="ruby-comment"># hmac matching submitted and active refresh token.</span>
+<span class="line-num">173</span>   <span class="ruby-identifier">s</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">jwt_refresh_token_hmac_session_key</span>].<span class="ruby-identifier">to_s</span>
+<span class="line-num">174</span>   <span class="ruby-identifier">h</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">jwt_refresh_token_data_session_key</span>].<span class="ruby-identifier">to_s</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">key</span>
+<span class="line-num">175</span>   <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">compute_hmac</span>(<span class="ruby-identifier">h</span>), <span class="ruby-identifier">s</span>) <span class="ruby-operator">||</span> (<span class="ruby-identifier">hmac_secret_rotation?</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">timing_safe_eql?</span>(<span class="ruby-identifier">compute_old_hmac</span>(<span class="ruby-identifier">h</span>), <span class="ruby-identifier">s</span>))
+<span class="line-num">176</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-jwt_secret'>
@@ -7853,20 +7853,26 @@ Rodauth
 <span class="line-num">118</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">load_memory</span>
 <span class="line-num">119</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">logged_in?</span>
 <span class="line-num">120</span>     <span class="ruby-keyword">if</span> <span class="ruby-identifier">extend_remember_deadline_while_logged_in?</span>
-<span class="line-num">121</span>       <span class="ruby-keyword">if</span> <span class="ruby-identifier">account_from_session</span>
-<span class="line-num">122</span>         <span class="ruby-identifier">extend_remember_deadline</span>
-<span class="line-num">123</span>       <span class="ruby-keyword">else</span>
-<span class="line-num">124</span>         <span class="ruby-identifier">forget_login</span>
-<span class="line-num">125</span>         <span class="ruby-identifier">clear_session</span>
-<span class="line-num">126</span>       <span class="ruby-keyword">end</span>
-<span class="line-num">127</span>     <span class="ruby-keyword">end</span>
-<span class="line-num">128</span>   <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">account_from_remember_cookie</span>
-<span class="line-num">129</span>     <span class="ruby-identifier">before_load_memory</span>
-<span class="line-num">130</span>     <span class="ruby-identifier">login_session</span>(<span class="ruby-string">&#39;remember&#39;</span>)
-<span class="line-num">131</span>     <span class="ruby-identifier">extend_remember_deadline</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">extend_remember_deadline?</span>
-<span class="line-num">132</span>     <span class="ruby-identifier">after_load_memory</span>
-<span class="line-num">133</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">134</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">121</span>       <span class="ruby-keyword">if</span> <span class="ruby-ivar">@account_retrieval_type</span> <span class="ruby-operator">==</span> <span class="ruby-value">:session</span> <span class="ruby-operator">?</span> <span class="ruby-identifier">account</span> <span class="ruby-operator">:</span> <span class="ruby-identifier">account_from_session</span>
+<span class="line-num">122</span>         <span class="ruby-comment"># Only extend the token if the browser still has a valid one</span>
+<span class="line-num">123</span>         <span class="ruby-keyword">if</span> <span class="ruby-identifier">remembered_session_id</span>.<span class="ruby-identifier">to_s</span> <span class="ruby-operator">==</span> <span class="ruby-identifier">session_value</span>.<span class="ruby-identifier">to_s</span>
+<span class="line-num">124</span>           <span class="ruby-identifier">extend_remember_deadline</span>
+<span class="line-num">125</span>         <span class="ruby-keyword">else</span>
+<span class="line-num">126</span>           <span class="ruby-comment"># Avoid checking again until the next extend period</span>
+<span class="line-num">127</span>           <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">remember_deadline_extended_session_key</span>, <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>)
+<span class="line-num">128</span>         <span class="ruby-keyword">end</span>
+<span class="line-num">129</span>       <span class="ruby-keyword">else</span>
+<span class="line-num">130</span>         <span class="ruby-identifier">forget_login</span>
+<span class="line-num">131</span>         <span class="ruby-identifier">clear_session</span>
+<span class="line-num">132</span>       <span class="ruby-keyword">end</span>
+<span class="line-num">133</span>     <span class="ruby-keyword">end</span>
+<span class="line-num">134</span>   <span class="ruby-keyword">elsif</span> <span class="ruby-identifier">account_from_remember_cookie</span>
+<span class="line-num">135</span>     <span class="ruby-identifier">before_load_memory</span>
+<span class="line-num">136</span>     <span class="ruby-identifier">login_session</span>(<span class="ruby-string">&#39;remember&#39;</span>)
+<span class="line-num">137</span>     <span class="ruby-identifier">extend_remember_deadline</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">extend_remember_deadline?</span>
+<span class="line-num">138</span>     <span class="ruby-identifier">after_load_memory</span>
+<span class="line-num">139</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">140</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-loaded_templates'>
@@ -7930,9 +7936,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-logged_in_via_remember_key-3F-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">178</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">logged_in_via_remember_key?</span>
-<span class="line-num">179</span>   <span class="ruby-identifier">authenticated_by</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&#39;remember&#39;</span>)
-<span class="line-num">180</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">184</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">logged_in_via_remember_key?</span>
+<span class="line-num">185</span>   <span class="ruby-identifier">authenticated_by</span>.<span class="ruby-identifier">include?</span>(<span class="ruby-string">&#39;remember&#39;</span>)
+<span class="line-num">186</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-login'>
@@ -10012,10 +10018,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-password_recently_entered-3F-source'>   <span class="ruby-comment"># File lib/rodauth/features/password_grace_period.rb</span>
-<span class="line-num">24</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">password_recently_entered?</span>
-<span class="line-num">25</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">false</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">last_password_entry</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">last_password_entry_session_key</span>]
-<span class="line-num">26</span>   <span class="ruby-identifier">last_password_entry</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">password_grace_period</span> <span class="ruby-operator">&gt;</span> <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
-<span class="line-num">27</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">26</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">password_recently_entered?</span>
+<span class="line-num">27</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">false</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">last_password_entry</span> = <span class="ruby-identifier">session</span>[<span class="ruby-identifier">last_password_entry_session_key</span>]
+<span class="line-num">28</span>   <span class="ruby-identifier">last_password_entry</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">password_grace_period</span> <span class="ruby-operator">&gt;</span> <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>
+<span class="line-num">29</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-password_reset_ds'>
@@ -10367,9 +10373,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-remember_key_ds-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">265</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remember_key_ds</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
-<span class="line-num">266</span>   <span class="ruby-identifier">db</span>[<span class="ruby-identifier">remember_table</span>].<span class="ruby-identifier">where</span>(<span class="ruby-identifier">remember_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">id</span>)
-<span class="line-num">267</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">271</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remember_key_ds</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
+<span class="line-num">272</span>   <span class="ruby-identifier">db</span>[<span class="ruby-identifier">remember_table</span>].<span class="ruby-identifier">where</span>(<span class="ruby-identifier">remember_id_column</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">id</span>)
+<span class="line-num">273</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-remember_login'>
@@ -10386,11 +10392,11 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-remember_login-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">136</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remember_login</span>
-<span class="line-num">137</span>   <span class="ruby-identifier">get_remember_key</span>
-<span class="line-num">138</span>   <span class="ruby-identifier">set_remember_cookie</span>
-<span class="line-num">139</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">remember_deadline_extended_session_key</span>, <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">extend_remember_deadline?</span>
-<span class="line-num">140</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">142</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remember_login</span>
+<span class="line-num">143</span>   <span class="ruby-identifier">get_remember_key</span>
+<span class="line-num">144</span>   <span class="ruby-identifier">set_remember_cookie</span>
+<span class="line-num">145</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">remember_deadline_extended_session_key</span>, <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">extend_remember_deadline?</span>
+<span class="line-num">146</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-remembered_session_id'>
@@ -10410,7 +10416,7 @@ Rodauth
 <span class="line-num"> 95</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remembered_session_id</span>
 <span class="line-num"> 96</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">cookie</span> = <span class="ruby-identifier">_get_remember_cookie</span>
 <span class="line-num"> 97</span>   <span class="ruby-identifier">id</span>, <span class="ruby-identifier">key</span> = <span class="ruby-identifier">cookie</span>.<span class="ruby-identifier">split</span>(<span class="ruby-string">&#39;_&#39;</span>, <span class="ruby-value">2</span>)
-<span class="line-num"> 98</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">id</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">key</span>
+<span class="line-num"> 98</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">key</span> <span class="ruby-operator">&amp;&amp;</span> (<span class="ruby-identifier">id</span> = <span class="ruby-identifier">convert_token_id</span>(<span class="ruby-identifier">id</span>))
 <span class="line-num"> 99</span> 
 <span class="line-num">100</span>   <span class="ruby-identifier">actual</span>, <span class="ruby-identifier">deadline</span> = <span class="ruby-identifier">active_remember_key_ds</span>(<span class="ruby-identifier">id</span>).<span class="ruby-identifier">get</span>([<span class="ruby-identifier">remember_key_column</span>, <span class="ruby-identifier">remember_deadline_column</span>])
 <span class="line-num">101</span>   <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">actual</span>
@@ -10606,10 +10612,10 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-remove_jwt_refresh_token_key-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">195</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remove_jwt_refresh_token_key</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">196</span>   <span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">_</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">197</span>   <span class="ruby-identifier">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>).<span class="ruby-identifier">delete</span>
-<span class="line-num">198</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">204</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remove_jwt_refresh_token_key</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">205</span>   <span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>, <span class="ruby-identifier">_</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">206</span>   <span class="ruby-identifier">jwt_refresh_token_account_token_ds</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">token_id</span>).<span class="ruby-identifier">delete</span>
+<span class="line-num">207</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-remove_lockout_metadata'>
@@ -10646,9 +10652,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-remove_remember_key-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">174</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remove_remember_key</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
-<span class="line-num">175</span>   <span class="ruby-identifier">remember_key_ds</span>(<span class="ruby-identifier">id</span>).<span class="ruby-identifier">delete</span>
-<span class="line-num">176</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">180</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">remove_remember_key</span>(<span class="ruby-identifier">id</span>=<span class="ruby-identifier">account_id</span>)
+<span class="line-num">181</span>   <span class="ruby-identifier">remember_key_ds</span>(<span class="ruby-identifier">id</span>).<span class="ruby-identifier">delete</span>
+<span class="line-num">182</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-remove_reset_password_key'>
@@ -11956,14 +11962,14 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-set_jwt_refresh_token_hmac_session_key-source'>    <span class="ruby-comment"># File lib/rodauth/features/jwt_refresh.rb</span>
-<span class="line-num">211</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_jwt_refresh_token_hmac_session_key</span>(<span class="ruby-identifier">token</span>)
-<span class="line-num">212</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">allow_refresh_with_expired_jwt_access_token?</span>
-<span class="line-num">213</span>     <span class="ruby-identifier">key</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>).<span class="ruby-identifier">last</span>
-<span class="line-num">214</span>     <span class="ruby-identifier">data</span> = <span class="ruby-identifier">random_key</span>
-<span class="line-num">215</span>     <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">jwt_refresh_token_data_session_key</span>, <span class="ruby-identifier">data</span>)
-<span class="line-num">216</span>     <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">jwt_refresh_token_hmac_session_key</span>, <span class="ruby-identifier">compute_hmac</span>(<span class="ruby-identifier">data</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">key</span>))
-<span class="line-num">217</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">218</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">220</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_jwt_refresh_token_hmac_session_key</span>(<span class="ruby-identifier">token</span>)
+<span class="line-num">221</span>   <span class="ruby-keyword">if</span> <span class="ruby-identifier">allow_refresh_with_expired_jwt_access_token?</span>
+<span class="line-num">222</span>     <span class="ruby-identifier">key</span> = <span class="ruby-identifier">_account_refresh_token_split</span>(<span class="ruby-identifier">token</span>).<span class="ruby-identifier">last</span>
+<span class="line-num">223</span>     <span class="ruby-identifier">data</span> = <span class="ruby-identifier">random_key</span>
+<span class="line-num">224</span>     <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">jwt_refresh_token_data_session_key</span>, <span class="ruby-identifier">data</span>)
+<span class="line-num">225</span>     <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">jwt_refresh_token_hmac_session_key</span>, <span class="ruby-identifier">compute_hmac</span>(<span class="ruby-identifier">data</span> <span class="ruby-operator">+</span> <span class="ruby-identifier">key</span>))
+<span class="line-num">226</span>   <span class="ruby-keyword">end</span>
+<span class="line-num">227</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-set_jwt_token'>
@@ -11999,9 +12005,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-set_last_password_entry-source'>   <span class="ruby-comment"># File lib/rodauth/features/password_grace_period.rb</span>
-<span class="line-num">54</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_last_password_entry</span>
-<span class="line-num">55</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">last_password_entry_session_key</span>, <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>)
-<span class="line-num">56</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">56</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_last_password_entry</span>
+<span class="line-num">57</span>   <span class="ruby-identifier">set_session_value</span>(<span class="ruby-identifier">last_password_entry_session_key</span>, <span class="ruby-constant">Time</span>.<span class="ruby-identifier">now</span>.<span class="ruby-identifier">to_i</span>)
+<span class="line-num">58</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-set_login_requirement_error_message'>
@@ -12175,9 +12181,9 @@ Rodauth
 [show source]
 </a>
 <pre id='method-i-set_remember_cookie-source'>    <span class="ruby-comment"># File lib/rodauth/features/remember.rb</span>
-<span class="line-num">200</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_remember_cookie</span>
-<span class="line-num">201</span>   <span class="ruby-identifier">_set_remember_cookie</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_value</span>, <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_deadline_column</span>))
-<span class="line-num">202</span> <span class="ruby-keyword">end</span></pre>
+<span class="line-num">206</span> <span class="ruby-keyword">def</span> <span class="ruby-identifier ruby-title">set_remember_cookie</span>
+<span class="line-num">207</span>   <span class="ruby-identifier">_set_remember_cookie</span>(<span class="ruby-identifier">account_id</span>, <span class="ruby-identifier">remember_key_value</span>, <span class="ruby-identifier">active_remember_key_ds</span>.<span class="ruby-identifier">get</span>(<span class="ruby-identifier">remember_deadline_column</span>))
+<span class="line-num">208</span> <span class="ruby-keyword">end</span></pre>
 </div>
 </div>
 <div class='method public-instance' id='method-method-i-set_reset_password_email_last_sent'>

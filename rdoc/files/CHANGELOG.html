@@ -33,6 +33,34 @@ CHANGELOG
 <div id='content'>
 <div id='text'>
 <div id='description'>
+<h3 id="label-2.54.0+-282026-12-31-29"><a href="#label-2.54.0+-282026-12-31-29"><a href="doc/release_notes/2_54_0_txt.html">2.54.0</a> (2026-12-31)</a></h3>
+<ul><li>
+<p>Avoid raising database errors for invalid remember cookie values (jeremyevans)</p>
+</li><li>
+<p>Add internal_request_fail_closed? configuration method to treat internal requests that do not explicitly indicate success as failures (jeremyevans)</p>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Do not extend access token deadlines in the <a href="doc/jwt_refresh_rdoc.html">jwt_refresh</a> feature (7a6163) (GHSA-g64m-xrr8-wxqh)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Require valid existing remember cookie when extending remember deadline (7a6163) (GHSA-44qf-m5w3-v8vp)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Do not extend password grace period if a password entry was not for the current session’s account (7a6163) (GHSA-5fgj-9h8m-4r4v)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Fix valid_email_auth? and <a href="doc/email_auth_rdoc.html">email_auth</a> internal requests when :account_id or :account_login is given (7a6163) (GHSA-jgcv-h3jv-qw9m)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Fix valid_login_and_password? and login internal request methods when already_logged_in halts or redirects (7a6163) (GHSA-xgv4-j2jm-2rh6)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Fix valid_login_and_password? and login internal request methods when multi-phase login is enabled (7a6163) (GHSA-vw8x-p29g-62h2)</p>
+</td></tr></tbody></table>
+</li><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
+<p>Do not break <a href="doc/jwt_refresh_rdoc.html">jwt_refresh</a> access token expiration when session_key_prefix is set (7a6163) (GHSA-5h7w-vjhp-ghgq)</p>
+</td></tr></tbody></table>
+</li></ul>
+
 <h3 id="label-2.53.0+-282026-12-28-29"><a href="#label-2.53.0+-282026-12-28-29"><a href="doc/release_notes/2_53_0_txt.html">2.53.0</a> (2026-12-28)</a></h3>
 <ul><li><table class="rdoc-list label-list"><tbody><tr><td class='label'>SECURITY</td><td>
 <p>Disallow use of unlock account links for unverified or closed accounts (inanna-malick) (ghsa-wxrh-wg7r-3cf6)</p>

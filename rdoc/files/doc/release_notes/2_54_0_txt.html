@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang='en'>
+<head>
+<title>2.54.0.txt</title>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'>
+<link href='../../../css/style.css' media='screen' rel='stylesheet' type='text/css'>
+<script type='text/javascript'>
+  function popupCode(url) {
+    window.open(url, "Code", "resizable=yes,scrollbars=yes,toolbar=no,status=no,height=150,width=400")
+  }
+  
+  function toggleCode(id) {
+    var code = document.getElementById(id)
+  
+    code.style.display = code.style.display != 'block' ? 'block' : 'none'
+    return true
+  }
+  
+  // Make codeblocks hidden by default
+  document.writeln('<' + 'style type="text/css">.method .source pre { display: none }<\/style>')
+</script>
+</head>
+<body class='page'>
+<div class='file' id='wrapper'>
+<div class='header'>
+<h1 class='name'>2.54.0.txt
+</h1>
+<div class='paths'>
+doc/release_notes/2.54.0.txt
+</div>
+</div>
+<div id='content'>
+<div id='text'>
+<div id='description'>
+<h1 id="label-Security+Fixes"><a href="#label-Security+Fixes">Security Fixes</a></h1>
+<ul><li>
+<p>The <a href="../internal_request_rdoc.html">internal_request</a> feature’s valid_login_and_password? and login methods no longer accept incorrect passwords if an :account_id or :account_login option was given and the already_logged_in configuration method was set to halt or redirect. <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> recommends setting already_logged_in to halt or redirect, so this should be considered high severity if you are configuring already_logged_in to halt or redirect and are calling these internal request methods with these options and using the result to make authentication decisions. Note that if you passed the :login option and not the :account_id or :account_login options, incorrect passwords were still rejected.</p>
+
+<p>The <a href="../internal_request_rdoc.html">internal_request</a> feature’s valid_login_and_password? and login methods no longer treat a missing password or a password that <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> would reject due to ASCII NUL or bytesize checks as invalid if multi-phase login is enabled. This should be considered high severity if you have multi-phase login enabled and are calling these methods and using the result to make authentication decisions. Note that the <a href="../email_auth_rdoc.html">email_auth</a>, <a href="../webauthn_login_rdoc.html">webauthn_login</a>, and <a href="../webauthn_autofill_rdoc.html">webauthn_autofill</a> features enable multi-phase login automatically.</p>
+
+<p>For both of the above issues, note that login internal request method would return nil instead of the account id in these cases, so if you were checking the result of the login method call, you are probably not affected.</p>
+
+<p>The <a href="../internal_request_rdoc.html">internal_request</a> feature’s valid_email_auth? and <a href="../email_auth_rdoc.html">email_auth</a> methods now check the given key even if :account_id or :account_login options are given. Previously, if either option was given, the given key was not checked. This should also be considered high severity if you were calling these methods with the :account_id or :account_login options and using the result to make an authentication decision.</p>
+</li><li>
+<p>The remember feature now checks that the remember cookie is still valid for the current session account before extending the remember deadline. Previously, this issue could be exploited to allow a revoked session to get a new remember token, or for a session to ignore the disabling of the remember token.</p>
+
+<p>Note that this is only an issue if you are setting extend_remember_deadline? to true in the configuration, as extending the remember deadline is disabled by default.</p>
+</li><li>
+<p>The <a href="../password_grace_period_rdoc.html">password_grace_period</a> feature no longer allows starting a grace period unless the password entered is for the same account as the current session. Note that if already_logged_in was configured as recommended, this issue was unlikely to be exploitable.</p>
+</li><li>
+<p>The <a href="../jwt_refresh_rdoc.html">jwt_refresh</a> feature no longer extends access token expiration time on successful or unsuccessful use of the access token. Only new access token creations, via initial login and refresh token use, can set the expiration of an access token in the future. Previously, a leaked access token could be kept valid indefinitely by exploiting this issue.</p>
+
+<p>The <a href="../jwt_refresh_rdoc.html">jwt_refresh</a> feature no longer disables expiration if the session_key_prefix configuration method is used. Note that previously created JWTs in this situation did not have an expiration date. See the Backwards Compatibility section below for handling.</p>
+</li></ul>
+
+<p>All security issues fixed in this version were reported and fixed by 7a6163.</p>
+
+<h1 id="label-New+Features"><a href="#label-New+Features">New Features</a></h1>
+<ul><li>
+<p>The <a href="../internal_request_rdoc.html">internal_request</a> feature now supports an internal_request_fail_closed? configuration method, which can be set to true to make internal requests fail closed instead of failing open. By default, if you use a <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> before hook to redirect without setting an error, internal request methods that call the related before hook will return successfully even though the related change was not made or the expected check was not performed. For methods such as valid_login_and_password?, this can result in an incorrect password being treated as valid.</p>
+
+<p>It is recommended to set this to true, and it will default to true in <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> 3. However, setting it to true can break some installations, such as those that redirect after changes in successful cases using the after hooks <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> provides instead of the configuration methods <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> provides to return responses. See the <a href="../internal_request_rdoc.html">internal_request</a> feature documentation for additional information.</p>
+</li></ul>
+
+<h1 id="label-Other+Improvements"><a href="#label-Other+Improvements">Other Improvements</a></h1>
+<ul><li>
+<p>The remember feature now checks the type of the account id in remember tokens using convert_token_id, similar to other token-using features. This avoids the potential to cause database errors by submitting invalid types (such as non-integers for integer columns).</p>
+
+<p>The remember feature also avoids retrieving the account from the session if it was already retrieved from the session.</p>
+</li></ul>
+
+<h1 id="label-Backwards+Compatibility"><a href="#label-Backwards+Compatibility">Backwards Compatibility</a></h1>
+<ul><li>
+<p>Internal requests now run without calling already_logged_in and with multi-phase login disabled. If already_logged_in was set in the <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> configuration, internal request methods with an :account_id or :account_login option that may have silently done nothing now take effect.</p>
+</li><li>
+<p>If you were using the <a href="../jwt_refresh_rdoc.html">jwt_refresh</a> feature and set the session_key_prefix in the <a href="../../../classes/Rodauth.html"><code>Rodauth</code></a> configuration, the generated JWTs did not have an expiration. In that case, you should rotate the jwt_secret. Note that keeping the previous value in jwt_old_secret will allow older JWTs to continue to work, which is better for compatibility, but the generated JWTs without expiration will be allowed until the previous jwt_secret value is removed from the configuration completely.</p>
+
+<p>Note that you may also need to adjust your application to work correctly with refresh tokens, since expiration for access tokens was not previously enforced.</p>
+</li><li>
+<p>If you were using the <a href="../jwt_refresh_rdoc.html">jwt_refresh</a> feature and previously relying on access token validity being automatically extended, that will no longer work. You will need to actually use the refresh token to get a new access token.</p>
+
+<p>Be aware that multi-factor authentication does not start a new expiration period, only initial login and using the refresh token to generate a new access token starts a new expiration period.</p>
+</li><li>
+<p>If you are using the <a href="../email_auth_rdoc.html">email_auth</a> feature, and either force_email_auth? is true or the account does not have a password, the login internal request method when called without a password now raises an InternalRequestError and does not send an email, where it previously sent the email with the login link. Switch to using the email_auth_request method, which is designed to send the email.</p>
+</li><li>
+<p>remembered_session_id now returns a converted token type instead of a string. If the account_id is an integer, it returns an integer.</p>
+</li></ul>
+</div>
+<div id='context'>
+</div>
+
+</div>
+</div>
+
+<div id='footer-push'></div>
+</div>
+<div id='footer'>
+<a href="https://github.com/jeremyevans/hanna"><strong>Hanna</strong> RDoc template</a>
+</div>
+</body>
+</html>

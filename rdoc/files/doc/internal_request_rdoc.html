@@ -106,6 +106,26 @@ doc/internal_request.rdoc
 
 <p>If an internal request method returns a non-nil value on success, it will be documented in the Features section below. In such cases, unless documented below, the methods will still raise a <a href="../../classes/Rodauth/InternalRequestError.html"><code>Rodauth::InternalRequestError</code></a> exception on failure.</p>
 
+<h2 id="label-Error+Determination"><a href="#label-Error+Determination">Error Determination</a></h2>
+
+<p><a href="internal_request_rdoc.html">internal_request</a> determines whether a request is successful or not by whether the set_error_flash or set_redirect_error_flash methods were called during handling of the request. If you have code that redirects or halts in error cases without calling one of these methods, or a successful case that calls one of these methods, the <a href="internal_request_rdoc.html">internal_request</a> feature can potentially return incorrect results, and relying on those incorrect results could introduce security issues.</p>
+
+<p>To avoid this, you can have internal requests fail unless they explicitly indicate success:</p>
+
+<pre class="ruby"><span class="ruby-identifier">plugin</span> <span class="ruby-value">:rodauth</span> <span class="ruby-keyword">do</span>
+  <span class="ruby-identifier">enable</span> <span class="ruby-value">:login</span>, <span class="ruby-value">:internal_request</span>
+  <span class="ruby-identifier">internal_request_fail_closed?</span> <span class="ruby-keyword">true</span>
+<span class="ruby-keyword">end</span>
+</pre>
+
+<p>With this setting, an internal request that finishes without either returning a value or calling the related response method (such as <code>login_response</code> or <code>create_account_response</code>) is considered a failure. Methods ending in a question mark return false, and other methods raise <a href="../../classes/Rodauth/InternalRequestError.html"><code>Rodauth::InternalRequestError</code></a>. If <code>before_rodauth</code> halts or redirects, all methods raise <a href="../../classes/Rodauth/InternalRequestError.html"><code>Rodauth::InternalRequestError</code></a>.</p>
+
+<p>This is recommended, but it is not the default for backwards compatibility, because it also affects code that redirects or halts after success. For example, if you redirect inside <code>after_create_account</code>, the <a href="create_account_rdoc.html">create_account</a> internal request method will raise an exception even though the account was created. In such cases, use the related response configuration method (such as <code>create_account_response</code>) to redirect instead.</p>
+
+<p>This setting does not affect <code>internal_request_eval</code>, as only the given block can determine whether it was successful.</p>
+
+<p>The <code>internal_request_fail_closed?</code> setting will default to <code>true</code> in <a href="../../classes/Rodauth.html"><code>Rodauth</code></a> 3.</p>
+
 <h2 id="label-Domain"><a href="#label-Domain">Domain</a></h2>
 
 <p>While it is a good idea to use the <code>domain</code> configuration method to force a domain to use, as it can avoid DNS rebinding attacks, <a href="../../classes/Rodauth.html"><code>Rodauth</code></a> can function without it, as it can use the domain of the request.  However, for internal requests, there is no submitted domain, and <a href="../../classes/Rodauth.html"><code>Rodauth</code></a> does not know what to use as the domain. To avoid potentially using a wrong domain, <a href="../../classes/Rodauth.html"><code>Rodauth</code></a> will raise an <a href="../../classes/Rodauth/InternalRequestError.html"><code>Rodauth::InternalRequestError</code></a> in internal requests if a domain is needed and has not been configured.</p>
@@ -195,7 +215,7 @@ doc/internal_request.rdoc
 
 <p>The <a href="email_auth_rdoc.html">email_auth</a> method determines if the given email authentication key is valid.</p>
 
-<p>This method will return the account id if the authentication key is valid.</p>
+<p>This method will return the account id if the authentication key is valid, and delete the key from the database if it is.</p>
 
 <p>Options:</p>
 <table class="rdoc-list note-list"><tbody><tr><td class='label'><code>:email_auth_key</code> </td><td>
@@ -204,7 +224,7 @@ doc/internal_request.rdoc
 
 <h4 id="label-valid_email_auth-3F"><a href="#label-valid_email_auth-3F">valid_email_auth?</a></h4>
 
-<p>The <code>valid_email_auth?</code> method returns whether the given email authentication key is valid.</p>
+<p>The <code>valid_email_auth?</code> method returns whether the given email authentication key is valid, and delete the key from the database if it is.</p>
 
 <p>Options:</p>
 <table class="rdoc-list note-list"><tbody><tr><td class='label'><code>:email_auth_key</code> </td><td>
@@ -523,6 +543,11 @@ doc/internal_request.rdoc
 <h3 id="label-WebAuthn+Autofill"><a href="#label-WebAuthn+Autofill">WebAuthn Autofill</a></h3>
 
 <p>Enabling this feature modifies <code>webauthn_login_params</code> and <a href="webauthn_login_rdoc.html">webauthn_login</a> methods not to require an account or login.</p>
+
+<h2 id="label-Auth+Value+Methods"><a href="#label-Auth+Value+Methods">Auth Value Methods</a></h2>
+<table class="rdoc-list note-list"><tbody><tr><td class='label'>internal_request_fail_closed? </td><td>
+<p>Whether to treat internal requests that do not explicitly indicate success as failures, false by default for backwards compatibility.</p>
+</td></tr></tbody></table>
 </div>
 <div id='context'>
 </div>
