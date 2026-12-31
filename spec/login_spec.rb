@@ -771,6 +771,54 @@ describe 'Rodauth login feature' do
     end
   end
 
+  {
+    'before_login_route halts'=>proc{before_login_route{request.halt}},
+    'before_login_attempt redirects'=>proc{before_login_attempt{redirect '/'}},
+    'after_login_failure redirects'=>proc{after_login_failure{redirect '/'}}
+  }.each do |name, config|
+    [true, false].each do |fail_closed|
+      it "should #{'not ' if fail_closed}consider internal requests successful by default if #{name} when internal_request_fail_closed? is #{fail_closed}" do
+        rodauth do
+          enable :login, :internal_request
+          internal_request_fail_closed? fail_closed
+          instance_exec(&config)
+        end
+        roda do |r|
+        end
+
+        opts = {:login=>'foo@example.com', :password=>'012345678'}
+        app.rodauth.valid_login_and_password?(opts).must_equal !fail_closed
+
+        if fail_closed
+          proc{app.rodauth.login(opts)}.must_raise Rodauth::InternalRequestError
+        else
+          app.rodauth.login(opts).must_be_nil
+        end
+      end
+    end
+  end
+
+  it "should allow successful internal requests when using internal_request_fail_closed?" do
+    rodauth do
+      enable :login, :lockout, :internal_request
+      internal_request_fail_closed? true
+      login_response{redirect '/other'}
+    end
+    roda do |r|
+    end
+
+    account_id = DB[:accounts].get(:id)
+    opts = {:login=>'foo@example.com', :password=>'0123456789'}
+    app.rodauth.valid_login_and_password?(opts).must_equal true
+    app.rodauth.login(opts).must_equal account_id
+    app.rodauth.account_exists?(:login=>'foo@example.com').must_equal true
+    app.rodauth.account_exists?(:login=>'foo2@example.com').must_equal false
+    app.rodauth.lock_account(:account_id=>account_id).must_be_nil
+    app.rodauth.unlock_account(:account_id=>account_id).must_be_nil
+    app.rodauth.internal_request_eval{nil}.must_be_nil
+    app.rodauth.internal_request_eval{request.halt}.must_be_nil
+  end
+
   it "should call the after_no_matching_login hook" do
     rodauth do
       enable :login

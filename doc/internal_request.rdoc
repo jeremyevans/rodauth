@@ -107,6 +107,35 @@ the internal_request feature can potentially return incorrect
 results, and relying on those incorrect results could introduce
 security issues.
 
+To avoid this, you can have internal requests fail unless they
+explicitly indicate success:
+
+  plugin :rodauth do
+    enable :login, :internal_request
+    internal_request_fail_closed? true
+  end
+
+With this setting, an internal request that finishes without either
+returning a value or calling the related response method (such as
++login_response+ or +create_account_response+) is considered a failure.
+Methods ending in a question mark return false, and other methods raise
+Rodauth::InternalRequestError. If +before_rodauth+ halts or redirects,
+all methods raise Rodauth::InternalRequestError.
+
+This is recommended, but it is not the default for backwards
+compatibility, because it also affects code that redirects or halts
+after success. For example, if you redirect inside +after_create_account+,
+the +create_account+ internal request method will raise an exception
+even though the account was created. In such cases, use the related
+response configuration method (such as +create_account_response+) to
+redirect instead.
+
+This setting does not affect +internal_request_eval+, as only the given
+block can determine whether it was successful.
+
+The +internal_request_fail_closed?+ setting will default to +true+
+in Rodauth 3.
+
 == Domain
 
 While it is a good idea to use the +domain+ configuration method
@@ -548,3 +577,7 @@ Options:
 
 Enabling this feature modifies +webauthn_login_params+ and +webauthn_login+
 methods not to require an account or login.
+
+== Auth Value Methods
+
+internal_request_fail_closed? :: Whether to treat internal requests that do not explicitly indicate success as failures, false by default for backwards compatibility.

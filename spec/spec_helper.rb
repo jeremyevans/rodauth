@@ -160,6 +160,18 @@ PASSWORD_HASH_TABLE = ENV['RODAUTH_SEPARATE_SCHEMA'] ? Sequel[:rodauth_test_pass
 
 CONTENT_TYPE_KEY = Rack.release >= '3' ? 'content-type' : 'Content-Type'
 
+if ENV['RODAUTH_INTERNAL_REQUEST_FAIL_CLOSED']
+  Class.new(Base) do
+    plugin :rodauth, :csrf=>false do
+      enable :internal_request
+    end
+  end
+  Rodauth::InternalRequest.module_exec do
+    alias internal_request_fail_closed? internal_request_fail_closed?
+    def internal_request_fail_closed?; true end
+  end
+end
+
 class Minitest::HooksSpec
   include Rack::Test::Methods
   include Capybara::DSL

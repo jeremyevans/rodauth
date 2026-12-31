@@ -121,6 +121,11 @@ module Rodauth
         end
       end
 
+      if !@internal_request_success && internal_request_fail_closed?
+        return false if @return_false_on_error
+        raise InternalRequestError, "internal request finished without indicating success"
+      end
+
       @internal_request_return_value
     end
 
@@ -135,6 +140,11 @@ module Rodauth
     end
 
     private
+
+    def require_response(meth)
+      @internal_request_success = true
+      super
+    end
 
     def allow_param_fallback_for_session_param?
       true
@@ -220,6 +230,7 @@ module Rodauth
     end
 
     def _return_from_internal_request(value)
+      @internal_request_success = true
       _set_internal_request_return_value(value)
       throw(:halt)
     end
@@ -247,6 +258,7 @@ module Rodauth
     end
 
     def _handle_internal_request_eval(_)
+      @internal_request_success = true
       v = instance_eval(&internal_request_block)
       _set_internal_request_return_value(v) unless @internal_request_return_value_set
     end
@@ -264,6 +276,7 @@ module Rodauth
 
     def _handle_lock_account(_)
       raised_uniqueness_violation{account_lockouts_ds(session_value).insert(_setup_account_lockouts_hash(session_value, generate_unlock_account_key))}
+      @internal_request_success = true
     end
 
     def _handle_remember_setup(request)
@@ -341,6 +354,7 @@ module Rodauth
         :@internal_request_block,
         :@internal_request_return_value,
         :@internal_request_return_value_set,
+        :@internal_request_success,
         :@error_reason,
         :@return_false_on_error
       ]
@@ -411,6 +425,9 @@ module Rodauth
   end
 
   Feature.define(:internal_request, :InternalRequest) do
+    # RODAUTH3: Change default to true
+    auth_value_method :internal_request_fail_closed?, false
+
     configuration_module_eval do
       def internal_request_configuration(&block)
         @auth.instance_exec do
