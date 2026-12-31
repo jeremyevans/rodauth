@@ -568,6 +568,7 @@ describe 'Rodauth verify_account feature' do
 
     app.rodauth.verify_account(:verify_account_key=>key, :password=>'0123456789').must_be_nil
 
+    logout
     login(:login=>'foo@example5.com')
     page.body.must_include 'Logged In'
   end

@@ -495,6 +495,7 @@ describe 'Rodauth reset_password feature' do
 
     app.rodauth.reset_password(:reset_password_key=>key, :password=>'0123456789').must_be_nil
 
+    logout
     login(:pass=>'0123456789')
     page.body.must_include "Logged In"
   end

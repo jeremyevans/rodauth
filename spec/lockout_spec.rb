@@ -417,6 +417,7 @@ describe 'Rodauth lockout feature' do
 
     app.rodauth.unlock_account(:unlock_account_key=>key).must_be_nil
 
+    logout
     login
     page.body.must_include 'Logged In'
   end

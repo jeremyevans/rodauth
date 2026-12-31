@@ -1280,6 +1280,7 @@ describe 'Rodauth' do
       click_button 'Create Account'
         page.find('#notice_flash').text.must_equal "Your account has been created"
 
+      logout
       login(:login=>'foo@e123456789.com', :pass=>'123456')
       page.find('#notice_flash').text.must_equal 'You have been logged in'
       logout

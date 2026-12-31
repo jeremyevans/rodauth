@@ -268,9 +268,7 @@ class Minitest::HooksSpec
       end
       unless allow_already_logged_in
         already_logged_in do
-          unless defined?(Rodauth::InternalRequest) && is_a?(Rodauth::InternalRequest)
-            raise "already logged in"
-          end
+          raise "already logged in"
         end
       end
       domain "www.example.com" unless skip_domain

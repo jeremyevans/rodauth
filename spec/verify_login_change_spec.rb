@@ -358,6 +358,7 @@ describe 'Rodauth verify_login_change feature' do
 
     app.rodauth.verify_login_change(:account_login=>'foo@example.com').must_be_nil
 
+    logout
     visit link
     page.find('#error_flash').text.must_equal "There was an error verifying your login change: invalid verify login change key"
 
