@@ -119,7 +119,8 @@ module Rodauth
       if logged_in?
         if extend_remember_deadline_while_logged_in?
           if account_from_session
-            extend_remember_deadline
+            # Only extend the token if the browser still has a valid one
+            extend_remember_deadline if remembered_session_id.to_s == session_value.to_s
           else
             forget_login
             clear_session

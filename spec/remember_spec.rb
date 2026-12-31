@@ -796,3 +796,63 @@ describe 'Rodauth remember feature' do
     page.body.must_include 'Not Logged In'
   end
 end
+
+describe 'Rodauth remember feature' do
+  before do
+    rodauth do
+      enable :login, :logout, :remember, :active_sessions
+      extend_remember_deadline? true
+      after_login{remember_login}
+    end
+    roda do |r|
+      rodauth.load_memory
+      rodauth.check_active_session
+      r.rodauth
+      r.get 'expire' do
+        session[rodauth.remember_deadline_extended_session_key] -= 10000
+        ''
+      end
+      r.root{view :content=>rodauth.logged_in? ? 'Logged In' : 'Not Logged In'}
+    end
+
+    login
+    page.body.must_include 'Logged In'
+    visit '/expire'
+  end
+
+  it "should not remember a revoked session when extending the remember deadline" do
+    session_cookie = get_cookie('rack.session')
+    visit '/logout'
+    check 'Logout all Logged In Sessions?'
+    click_button 'Logout'
+    DB[:account_remember_keys].count.must_equal 0
+
+    remove_cookie('_remember')
+    set_cookie('rack.session', session_cookie)
+    visit '/'
+    page.body.must_include 'Not Logged In'
+    DB[:account_remember_keys].count.must_equal 0
+  end
+
+  it "should not enable remembering again after it was disabled when extending the remember deadline" do
+    visit '/remember'
+    choose 'Disable Remember Me'
+    click_button 'Change Remember Setting'
+    DB[:account_remember_keys].count.must_equal 0
+
+    visit '/expire'
+    visit '/'
+    page.body.must_include 'Logged In'
+    DB[:account_remember_keys].count.must_equal 0
+  end
+
+  it "should still extend the remember deadline if the remember cookie is valid" do
+    DB[:account_remember_keys].update(:deadline=>Time.now + 10)
+    visit '/'
+    DB[:account_remember_keys].where{deadline > Time.now + 13*86400}.count.must_equal 1
+    remove_cookie('rack.session')
+    visit '/'
+    page.body.must_include 'Logged In'
+    page.body.wont_include 'Not Logged In'
+  end
+end
