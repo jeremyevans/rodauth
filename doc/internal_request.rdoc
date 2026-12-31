@@ -96,6 +96,17 @@ it will be documented in the Features section below. In such
 cases, unless documented below, the methods will still raise a
 Rodauth::InternalRequestError exception on failure.
 
+== Error Determination
+
+internal_request determines whether a request is successful or not
+by whether the set_error_flash or set_redirect_error_flash methods
+were called during handling of the request. If you have code that
+redirects or halts in error cases without calling one of these
+methods, or a successful case that calls one of these methods,
+the internal_request feature can potentially return incorrect
+results, and relying on those incorrect results could introduce
+security issues.
+
 == Domain
 
 While it is a good idea to use the +domain+ configuration method
