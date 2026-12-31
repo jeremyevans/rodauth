@@ -731,3 +731,42 @@ describe 'Rodauth login feature' do
     json_request('/').must_equal [200, {"authenticated_by"=>["password"]}]
   end
 end
+
+describe 'Rodauth jwt_refresh feature' do
+  def expiration(token)
+    JWT.decode(token, nil, false)[0]['exp']
+  end
+
+  before do
+    @allow_already_logged_in = true
+    @period = period = [100]
+    rodauth do
+      enable :login, :change_password, :jwt_refresh
+      already_logged_in{}
+      jwt_secret '1'
+      jwt_access_token_period{period[0]}
+    end
+    roda(:jwt){|r| r.rodauth}
+
+    @refresh_token = jwt_refresh_login[1]['refresh_token']
+    @exp = expiration(@authorization)
+    @period[0] = 1800
+  end
+
+  it "should not extend the access token lifetime without a refresh token" do
+    DB[:account_jwt_refresh_keys].delete
+    json_request('/change-password', :password=>'wrong')[0].must_equal 401
+    expiration(@authorization).must_equal @exp
+  end
+
+  it "should start a new access token lifetime when using a refresh token" do
+    res = json_request('/jwt-refresh', :refresh_token=>@refresh_token)
+    res[0].must_equal 200
+    expiration(res[1]['access_token']).must_be :>, @exp + 1000
+  end
+
+  it "should start a new access token lifetime when logging in" do
+    jwt_refresh_login
+    expiration(@authorization).must_be :>, @exp + 1000
+  end
+end

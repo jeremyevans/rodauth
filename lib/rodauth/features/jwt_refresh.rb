@@ -34,6 +34,7 @@ module Rodauth
     uses_instance_variables(
       :@jwt_refresh_route,
       :@jwt_refresh_key_for_update,
+      :@jwt_new_access_token_period,
     )
 
     route do |r|
@@ -49,6 +50,7 @@ module Rodauth
           transaction do
             if (refresh_token = param_or_nil(jwt_refresh_token_key_param)) && account_from_refresh_token(refresh_token)
               before_refresh_token
+              @jwt_new_access_token_period = true
               formatted_token = generate_refresh_token
               remove_jwt_refresh_token_key(refresh_token)
               set_jwt_refresh_token_hmac_session_key(formatted_token)
@@ -84,10 +86,17 @@ module Rodauth
       end
     end
 
+    def clear_session
+      @jwt_new_access_token_period = true
+      super
+    end
+
     def jwt_session_hash
       h = super
       t = Time.now.to_i
-      h[normalize_session_or_flash_key(:exp)] = t + jwt_access_token_period
+      # Only a login or a valid refresh token starts a new access token period
+      exp = jwt_payload['exp'] if !@jwt_new_access_token_period && valid_jwt?
+      h[normalize_session_or_flash_key(:exp)] = exp || t + jwt_access_token_period
       h[normalize_session_or_flash_key(:iat)] = t
       h[normalize_session_or_flash_key(:nbf)] = t - jwt_access_token_not_before_period
       h
