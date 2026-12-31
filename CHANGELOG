@@ -1,8 +1,22 @@
-=== master
+=== 2.54.0 (2026-12-31)
 
 * Avoid raising database errors for invalid remember cookie values (jeremyevans)
 
 * Add internal_request_fail_closed? configuration method to treat internal requests that do not explicitly indicate success as failures (jeremyevans)
+
+* [SECURITY] Do not extend access token deadlines in the jwt_refresh feature (7a6163) (GHSA-g64m-xrr8-wxqh)
+
+* [SECURITY] Require valid existing remember cookie when extending remember deadline (7a6163) (GHSA-44qf-m5w3-v8vp)
+
+* [SECURITY] Do not extend password grace period if a password entry was not for the current session's account (7a6163) (GHSA-5fgj-9h8m-4r4v)
+
+* [SECURITY] Fix valid_email_auth? and email_auth internal requests when :account_id or :account_login is given (7a6163) (GHSA-jgcv-h3jv-qw9m)
+
+* [SECURITY] Fix valid_login_and_password? and login internal request methods when already_logged_in halts or redirects (7a6163) (GHSA-xgv4-j2jm-2rh6)
+
+* [SECURITY] Fix valid_login_and_password? and login internal request methods when multi-phase login is enabled (7a6163) (GHSA-vw8x-p29g-62h2)
+
+* [SECURITY] Do not break jwt_refresh access token expiration when session_key_prefix is set (7a6163) (GHSA-5h7w-vjhp-ghgq)
 
 === 2.53.0 (2026-12-28)
 
